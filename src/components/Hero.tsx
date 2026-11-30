@@ -24,9 +24,11 @@ interface HeroProps {
   onViewWork: () => void;
   onContact: () => void;
   onNavigateSection?: (sectionId: string) => void;
+  /** Hero videos start downloading only after the IntroLoader finishes, so the intro video gets full bandwidth. */
+  isIntroDone?: boolean;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onViewWork, onContact, onNavigateSection }) => {
+export const Hero: React.FC<HeroProps> = ({ onViewWork, onContact, onNavigateSection, isIntroDone = true }) => {
   const { lang, t } = useLanguage();
   const [isSoundOn, setIsSoundOn] = useState<boolean>(false);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
@@ -62,11 +64,12 @@ export const Hero: React.FC<HeroProps> = ({ onViewWork, onContact, onNavigateSec
   }, []);
 
   useEffect(() => {
+    if (!isIntroDone) return;
     const vidA = videoARef.current;
     if (vidA) {
       vidA.play().catch(() => {});
     }
-  }, []);
+  }, [isIntroDone]);
 
   const handleTimeUpdateA = () => {
     const vid = videoARef.current;
@@ -136,7 +139,9 @@ export const Hero: React.FC<HeroProps> = ({ onViewWork, onContact, onNavigateSec
           {/* Video Buffer A */}
           <video
             ref={videoARef}
-            src="/forest-bg.mp4"
+            src={isIntroDone ? '/forest-bg.mp4' : undefined}
+            poster="/forest-banner.jpg"
+            preload={isIntroDone ? 'auto' : 'none'}
             autoPlay
             muted
             playsInline
@@ -154,10 +159,10 @@ export const Hero: React.FC<HeroProps> = ({ onViewWork, onContact, onNavigateSec
           {/* Video Buffer B (Second Video — Crossfades in smoothly before Buffer A ends) */}
           <video
             ref={videoBRef}
-            src="/forest-bg-2.mp4"
+            src={isIntroDone ? '/forest-bg-2.mp4' : undefined}
             muted
             playsInline
-            preload="auto"
+            preload={isIntroDone ? 'auto' : 'none'}
             onTimeUpdate={handleTimeUpdateB}
             onEnded={() => triggerCrossfade('A')}
             className="absolute inset-0 w-full h-full object-cover object-center will-change-[opacity,transform,filter]"

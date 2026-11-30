@@ -121,6 +121,7 @@ export default function App() {
             onViewWork={() => scrollToSection('projects')}
             onContact={() => scrollToSection('contact')}
             onNavigateSection={scrollToSection}
+            isIntroDone={!showIntro}
           />
 
           {/* 2. ABOUT SECTION */}

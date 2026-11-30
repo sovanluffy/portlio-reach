@@ -243,7 +243,7 @@ export const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative w-full min-h-screen text-[#0b1528] px-4 sm:px-8 lg:px-16 py-14 sm:py-20 overflow-hidden flex flex-col items-center justify-center"
+      className="relative w-full min-h-screen text-[#0b1528] px-4 sm:px-8 lg:px-16 pt-14 pb-28 sm:pt-20 sm:pb-32 overflow-hidden flex flex-col items-center justify-center"
       style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Inter', sans-serif" }}
     >
       {/* =========================================================================
@@ -462,40 +462,40 @@ export const About: React.FC = () => {
                     {current.description}
                   </p>
 
-                  {/* 3-Column Metadata Hairline Grid */}
-                  <div className="w-full max-w-[540px] grid grid-cols-3 gap-4 py-4 my-6 border-y border-slate-300/80">
+                  {/* 3-Column Metadata Hairline Grid (Full Text Visible — No Truncation!) */}
+                  <div className="w-full max-w-[560px] grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 py-4 my-5 sm:my-6 border-y border-slate-300/90 bg-white/75 backdrop-blur-xs px-3.5 sm:px-4">
                     <div>
-                      <div className="font-mono text-[10px] tracking-[0.12em] text-slate-400 uppercase">
+                      <div className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[#136f82] uppercase">
                         {current.meta.col1Label}
                       </div>
-                      <div className="text-[13px] sm:text-[14px] font-semibold text-[#0b1528] mt-1 truncate">
+                      <div className="text-[13px] sm:text-[13.5px] font-bold text-[#0b1528] mt-0.5 leading-snug">
                         {current.meta.col1Value}
                       </div>
                     </div>
                     <div>
-                      <div className="font-mono text-[10px] tracking-[0.12em] text-slate-400 uppercase">
+                      <div className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[#136f82] uppercase">
                         {current.meta.col2Label}
                       </div>
-                      <div className="text-[13px] sm:text-[14px] font-semibold text-[#0b1528] mt-1 truncate">
+                      <div className="text-[13px] sm:text-[13.5px] font-bold text-[#0b1528] mt-0.5 leading-snug">
                         {current.meta.col2Value}
                       </div>
                     </div>
                     <div>
-                      <div className="font-mono text-[10px] tracking-[0.12em] text-slate-400 uppercase">
+                      <div className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[#136f82] uppercase">
                         {current.meta.col3Label}
                       </div>
-                      <div className="text-[13px] sm:text-[14px] font-semibold text-[#0b1528] mt-1 truncate">
+                      <div className="text-[13px] sm:text-[13.5px] font-bold text-[#0b1528] mt-0.5 leading-snug">
                         {current.meta.col3Value}
                       </div>
                     </div>
                   </div>
 
                   {/* Single-Row Outlined Technical Tags */}
-                  <div className="flex flex-wrap items-center gap-2.5 mb-7">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-6 sm:mb-7">
                     {current.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="border border-slate-300 bg-white/60 px-3.5 py-1 font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase"
+                        className="border border-slate-300 bg-white/90 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-[0.1em] text-[#0b1528] uppercase shadow-2xs"
                       >
                         {tag}
                       </span>
@@ -505,12 +505,12 @@ export const About: React.FC = () => {
               </AnimatePresence>
             </div>
 
-            {/* Action Row: Chamfered Teal Button + Underlined Secondary Link */}
-            <div className="flex flex-wrap items-center gap-6">
+            {/* Action Row: Chamfered Teal Button + High-Contrast Secondary Link */}
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
               <button
                 type="button"
                 onClick={() => scrollTo('projects')}
-                className="group bg-[#136f82] hover:bg-[#0e5a6a] text-white font-mono text-xs font-semibold tracking-[0.12em] uppercase px-6 py-3.5 flex items-center space-x-2.5 transition-colors cursor-pointer"
+                className="group bg-[#136f82] hover:bg-[#0e5a6a] text-white font-mono text-xs font-semibold tracking-[0.12em] uppercase px-6 py-3.5 flex items-center space-x-2.5 shadow-sm transition-colors cursor-pointer"
                 style={{
                   clipPath:
                     'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)'
@@ -523,7 +523,7 @@ export const About: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveSlide((prev) => (prev + 1) % SHOWCASE_SLIDES.length)}
-                className="font-mono text-xs font-medium tracking-[0.12em] text-slate-600 hover:text-[#136f82] uppercase border-b border-slate-300 hover:border-[#136f82] pb-1 transition-colors cursor-pointer"
+                className="font-mono text-xs font-bold tracking-[0.12em] text-[#0b1528] hover:text-[#136f82] bg-white/85 hover:bg-white px-3.5 py-2 border border-slate-300 hover:border-[#136f82] uppercase transition-colors cursor-pointer shadow-2xs"
               >
                 {activeSlide === 0
                   ? t('PSE EDUCATION →', 'ការអប់រំនៅ PSE →')

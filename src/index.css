@@ -1086,8 +1086,8 @@
   height: 100%;
   background: white;
   background:
-    linear-gradient(180deg, rgba(29, 17, 34, 0) 70%, #1d1122 100%),
-    radial-gradient(125% 125% at 50% 10%, #fff 40%, #321b35 78%, #1d1122 100%);
+    linear-gradient(180deg, rgba(29, 17, 34, 0) 84%, #1d1122 100%),
+    radial-gradient(145% 115% at 50% 0%, #ffffff 74%, #321b35 92%, #1d1122 100%);
   z-index: 0;
   pointer-events: none;
 }
@@ -1117,6 +1117,23 @@
   background-repeat: repeat;
   background-size: 240% 100%;
   animation: uiverseBrownMuleAnimate 3.5s linear infinite;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0);
+}
+
+.uiverse-brown-mule-txt.is-dark-section {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ffffff 34%,
+    #facc15 48%,
+    #25b2ff 55%,
+    #ffffff 68%,
+    #ffffff 100%
+  );
+  background-repeat: repeat;
+  background-size: 240% 100%;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: rgba(255, 255, 255, 0);

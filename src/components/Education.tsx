@@ -313,29 +313,29 @@ export const Education: React.FC = () => {
                   </p>
                 </div>
 
-                {/* 3-Column Metadata Hairline Bar */}
-                <div className="grid grid-cols-3 gap-4 pt-5 mt-6 border-t border-slate-200/90">
+                {/* 3-Column Metadata Hairline Bar (Full Text Visible — No Truncation) */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-5 mt-6 border-t border-slate-200/90">
                   <div>
-                    <div className="font-mono text-[10px] tracking-[0.12em] text-slate-400 uppercase">
+                    <div className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[#136f82] uppercase">
                       {t('SCHOOL', 'សាលា')}
                     </div>
-                    <div className="text-[13px] sm:text-[14px] font-semibold text-[#0b1528] mt-0.5 truncate">
+                    <div className="text-[13px] sm:text-[14px] font-semibold text-[#0b1528] mt-0.5 leading-snug">
                       {t('PSE Institute (WMAD)', 'វិទ្យាស្ថាន PSE (WMAD)')}
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] tracking-[0.12em] text-slate-400 uppercase">
+                    <div className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[#136f82] uppercase">
                       {t('CREDENTIALS', 'សញ្ញាបត្រ')}
                     </div>
-                    <div className="text-[13px] sm:text-[14px] font-semibold text-[#0b1528] mt-0.5 truncate">
+                    <div className="text-[13px] sm:text-[14px] font-semibold text-[#0b1528] mt-0.5 leading-snug">
                       {t('Prof. Cert & C3 Diploma', 'វិញ្ញាបនបត្រ និង C3')}
                     </div>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] tracking-[0.12em] text-slate-400 uppercase">
+                    <div className="font-mono text-[10px] font-semibold tracking-[0.12em] text-[#136f82] uppercase">
                       {t('LOCATION', 'ទីតាំង')}
                     </div>
-                    <div className="text-[13px] sm:text-[14px] font-semibold text-[#0b1528] mt-0.5 truncate">
+                    <div className="text-[13px] sm:text-[14px] font-semibold text-[#0b1528] mt-0.5 leading-snug">
                       {t('Phnom Penh, Cambodia', 'ភ្នំពេញ, កម្ពុជា')}
                     </div>
                   </div>

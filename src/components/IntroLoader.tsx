@@ -11,6 +11,7 @@ const SMOOTH_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 export const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
   const [isOpening, setIsOpening] = useState(false);
+  const [isVideoReady, setIsVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const completedRef = useRef(false);
 
@@ -23,7 +24,17 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete }) => {
     }, 1380);
   };
 
+  // Fallback: if the network is very slow, start the countdown anyway after 3s
   useEffect(() => {
+    const el = videoRef.current;
+    if (el && el.readyState >= 2) setIsVideoReady(true);
+    const fallback = setTimeout(() => setIsVideoReady(true), 3000);
+    return () => clearTimeout(fallback);
+  }, []);
+
+  // The 5-second countdown starts only once the video can actually play
+  useEffect(() => {
+    if (!isVideoReady) return;
     if (videoRef.current) {
       videoRef.current.play().catch(() => {});
     }
@@ -46,7 +57,7 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete }) => {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [isVideoReady]);
 
   return (
     <div
@@ -69,8 +80,11 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete }) => {
           muted
           loop
           playsInline
+          preload="auto"
+          onLoadedData={() => setIsVideoReady(true)}
+          onCanPlay={() => setIsVideoReady(true)}
           initial={{ scale: 1.04, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.85 }}
+          animate={isVideoReady ? { scale: 1, opacity: 0.85 } : { scale: 1.04, opacity: 0 }}
           transition={{ duration: 1.0, ease: SMOOTH_EASE }}
           className="w-full h-full object-cover block"
         />
