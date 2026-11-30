@@ -60,7 +60,7 @@ export interface TimelineItem {
   year: string;
   title: string;
   institution: string;
-  type: 'Education' | 'Experience' | 'Learning';
+  type: 'Education' | 'Experience' | 'Learning' | 'Project';
   description: string;
   tags: string[];
   color: string;

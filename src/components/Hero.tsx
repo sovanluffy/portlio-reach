@@ -1,342 +1,395 @@
-import React from 'react';
-import { Globe, ArrowRight } from 'lucide-react';
-import { motion } from 'motion/react';
-import heroPortrait from '../assets/images/Gemini_Generated_Image_u3xpeiu3xpeiu3xp.jpeg';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  ShieldCheck,
+  Target,
+  Users,
+  BookOpen,
+  Sparkles,
+  FolderKanban,
+  User,
+  Wrench,
+  Clock,
+  Mail,
+  ArrowRight,
+  ArrowDown,
+  X,
+  ExternalLink,
+  MapPin
+} from 'lucide-react';
+import { ambientSound } from '../utils/audioSynth';
+import { useLanguage } from '../context/LanguageContext';
 
 interface HeroProps {
   onViewWork: () => void;
   onContact: () => void;
+  onNavigateSection?: (sectionId: string) => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onViewWork }) => {
+export const Hero: React.FC<HeroProps> = ({ onViewWork, onContact, onNavigateSection }) => {
+  const { lang, t } = useLanguage();
+  const [isSoundOn, setIsSoundOn] = useState<boolean>(false);
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  // Dual-video buffer state for seamless crossfade & transform looping
+  const [activeBuffer, setActiveBuffer] = useState<'A' | 'B'>('A');
+  const videoARef = useRef<HTMLVideoElement>(null);
+  const videoBRef = useRef<HTMLVideoElement>(null);
+  const isCrossfadingRef = useRef<boolean>(false);
+
+  const CROSSFADE_DURATION = 1.4; // seconds before end to start smooth crossfade transform
+
+  const triggerCrossfade = useCallback((nextBuffer: 'A' | 'B') => {
+    if (isCrossfadingRef.current) return;
+    isCrossfadingRef.current = true;
+
+    const incomingVideo = nextBuffer === 'B' ? videoBRef.current : videoARef.current;
+    const outgoingVideo = nextBuffer === 'B' ? videoARef.current : videoBRef.current;
+
+    if (incomingVideo) {
+      incomingVideo.currentTime = 0;
+      incomingVideo.play().catch(() => {});
+    }
+    setActiveBuffer(nextBuffer);
+
+    setTimeout(() => {
+      if (outgoingVideo) {
+        outgoingVideo.pause();
+      }
+      isCrossfadingRef.current = false;
+    }, CROSSFADE_DURATION * 1000);
+  }, []);
+
+  useEffect(() => {
+    const vidA = videoARef.current;
+    if (vidA) {
+      vidA.play().catch(() => {});
+    }
+  }, []);
+
+  const handleTimeUpdateA = () => {
+    const vid = videoARef.current;
+    if (!vid || activeBuffer !== 'A' || isCrossfadingRef.current) return;
+    if (vid.duration && vid.duration - vid.currentTime <= CROSSFADE_DURATION) {
+      triggerCrossfade('B');
+    }
+  };
+
+  const handleTimeUpdateB = () => {
+    const vid = videoBRef.current;
+    if (!vid || activeBuffer !== 'B' || isCrossfadingRef.current) return;
+    if (vid.duration && vid.duration - vid.currentTime <= CROSSFADE_DURATION) {
+      triggerCrossfade('A');
+    }
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { clientWidth, clientHeight } = e.currentTarget;
+    const x = (e.clientX / clientWidth - 0.5) * 18;
+    const y = (e.clientY / clientHeight - 0.5) * 18;
+    setMousePos({ x, y });
+  };
+
+  const toggleSound = () => {
+    const state = ambientSound.toggle();
+    setIsSoundOn(state);
+  };
+
+  const handleJump = (sectionId: string) => {
+    setIsMenuOpen(false);
+    if (onNavigateSection) {
+      onNavigateSection(sectionId);
+    } else {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
+  const coreValues = [
+    { label: t('Responsible', 'ទំនួលខុសត្រូវ'), icon: ShieldCheck },
+    { label: t('Focused', 'ផ្តោតអារម្មណ៍'), icon: Target },
+    { label: t('Teamwork', 'ការងារជាក្រុម'), icon: Users },
+    { label: t('Learning', 'ការសិក្សាថ្មីៗ'), icon: BookOpen }
+  ];
+
   return (
-    <section id="hero" className="relative pt-3 pb-10 md:pt-6 md:pb-16 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6">
-        {/* Main Canvas Container - Bauhaus Modernist Editorial Aesthetic */}
+    <section
+      id="hero"
+      onMouseMove={handleMouseMove}
+      className="relative w-full min-h-screen lg:h-[100vh] lg:min-h-[700px] overflow-hidden select-none flex flex-col justify-between bg-[#1b4d2e]"
+    >
+      {/* =========================================================================
+          1. SEAMLESS DUAL-BUFFER FOREST VIDEO BACKGROUND WITH SMOOTH TRANSFORM
+         ========================================================================= */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative bg-[#F8F5EE] border-2 border-neutral-900 rounded-2xl overflow-hidden shadow-retro-lg"
+          animate={{
+            x: mousePos.x * -0.35,
+            y: mousePos.y * -0.35
+          }}
+          transition={{ type: 'spring', damping: 30, stiffness: 65 }}
+          className="relative w-full h-full"
         >
-          {/* 1. Top-Left Golden Yellow Quarter-Circle Geometry */}
-          <motion.div
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
-            className="absolute -top-16 -left-16 sm:-top-20 sm:-left-20 w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-[#EAB308] z-0 pointer-events-none"
-            aria-hidden="true"
+          {/* Video Buffer A */}
+          <video
+            ref={videoARef}
+            src="/forest-bg.mp4"
+            autoPlay
+            muted
+            playsInline
+            onTimeUpdate={handleTimeUpdateA}
+            onEnded={() => triggerCrossfade('B')}
+            className="absolute inset-0 w-full h-full object-cover object-center will-change-[opacity,transform,filter]"
+            style={{
+              opacity: activeBuffer === 'A' ? 1 : 0,
+              transform: activeBuffer === 'A' ? 'scale(1.03)' : 'scale(1.09)',
+              filter: activeBuffer === 'A' ? 'blur(0px)' : 'blur(4px)',
+              transition: `opacity ${CROSSFADE_DURATION}s cubic-bezier(0.4, 0, 0.2, 1), transform ${CROSSFADE_DURATION + 0.4}s cubic-bezier(0.22, 1, 0.36, 1), filter ${CROSSFADE_DURATION}s ease-in-out`
+            }}
           />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 min-h-[580px] sm:min-h-[640px] p-6 sm:p-10 lg:p-14 items-center">
-            {/* LEFT COLUMN: Typography, Accent Bars & Action Buttons (7 cols) */}
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-6 lg:pr-4">
-              <div className="flex items-start space-x-4 sm:space-x-6">
-                {/* Decorative Dot Column & Vertical Black Bar on Left Edge */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  className="hidden sm:flex flex-col items-center space-y-6 pt-2 shrink-0 select-none"
-                  aria-hidden="true"
-                >
-                  {/* 2 columns x 4 rows black dot grid */}
-                  <div className="flex flex-col space-y-2">
-                    {[0, 1, 2, 3].map((row) => (
-                      <div key={row} className="flex space-x-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-neutral-900" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-neutral-900" />
-                      </div>
-                    ))}
-                  </div>
-                  {/* Solid vertical black bar */}
-                  <div className="w-3 h-16 sm:h-20 bg-neutral-900 rounded-[2px]" />
-                </motion.div>
+          {/* Video Buffer B (Second Video — Crossfades in smoothly before Buffer A ends) */}
+          <video
+            ref={videoBRef}
+            src="/forest-bg-2.mp4"
+            muted
+            playsInline
+            preload="auto"
+            onTimeUpdate={handleTimeUpdateB}
+            onEnded={() => triggerCrossfade('A')}
+            className="absolute inset-0 w-full h-full object-cover object-center will-change-[opacity,transform,filter]"
+            style={{
+              opacity: activeBuffer === 'B' ? 1 : 0,
+              transform: activeBuffer === 'B' ? 'scale(1.03)' : 'scale(1.09)',
+              filter: activeBuffer === 'B' ? 'blur(0px)' : 'blur(4px)',
+              transition: `opacity ${CROSSFADE_DURATION}s cubic-bezier(0.4, 0, 0.2, 1), transform ${CROSSFADE_DURATION + 0.4}s cubic-bezier(0.22, 1, 0.36, 1), filter ${CROSSFADE_DURATION}s ease-in-out`
+            }}
+          />
+        </motion.div>
 
-                {/* Main Headline Stack: I DESIGN. / I CODE. / I SOLVE. */}
-                <div className="flex flex-col">
-                  {/* Top line: I DESIGN. with 3 ink burst strokes */}
-                  <div className="flex items-center flex-wrap overflow-hidden">
-                    <motion.h1
-                      initial={{ y: '100%', opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                      className="font-display font-black text-5xl sm:text-7xl lg:text-[88px] text-neutral-950 tracking-tight leading-[0.92] select-none"
-                    >
-                      I DESIGN.
-                    </motion.h1>
+        {/* Subtle atmospheric gradient & vignette for crisp text readability */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 55% 50%, rgba(10, 32, 18, 0.25) 0%, rgba(8, 24, 14, 0.45) 100%)'
+          }}
+        />
+      </div>
 
-                    {/* Radiating 3-stroke doodle burst next to I DESIGN */}
-                    <motion.svg
-                      initial={{ scale: 0, rotate: -30 }}
-                      animate={{ scale: 1, rotate: 0 }}
-                      transition={{ duration: 0.5, delay: 0.5, type: 'spring' }}
-                      className="w-8 h-8 sm:w-11 sm:h-11 text-neutral-900 ml-2.5 shrink-0"
-                      viewBox="0 0 36 36"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M6 14C12 12 18 8 22 4" />
-                      <path d="M4 22C12 21 22 18 28 14" />
-                      <path d="M8 29C16 28 24 26 31 22" />
-                    </motion.svg>
-                  </div>
+      {/* Top spacer for unified fixed Navbar */}
+      <div className="h-16 shrink-0" />
 
-                  {/* Second line: I CODE. */}
-                  <div className="overflow-hidden">
-                    <motion.h2
-                      initial={{ y: '100%', opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ duration: 0.6, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                      className="font-display font-black text-5xl sm:text-7xl lg:text-[88px] text-neutral-950 tracking-tight leading-[0.92] select-none mt-1 sm:mt-2"
-                    >
-                      I CODE.
-                    </motion.h2>
-                  </div>
+      {/* =========================================================================
+          4. MAIN HERO CENTER STAGE
+             (Full-Height Bottom-Anchored Portrait + "i am SOVANNAREACH" Layout)
+         ========================================================================= */}
+      <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 flex-1 flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-4 sm:gap-8 pt-2">
+        
+        {/* LEFT: Tall Cutout Photo Anchored Flush to the Bottom of the Screen */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="relative flex items-end justify-center lg:justify-start self-center lg:self-end order-2 lg:order-1 mt-auto"
+        >
+          <img
+            src="/sovannareach-cutout.png"
+            alt="Thoun Sovannareach"
+            className="h-[44vh] sm:h-[60vh] md:h-[72vh] lg:h-[88vh] w-auto max-w-none object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,0.55)] pointer-events-none block"
+          />
+        </motion.div>
 
-                  {/* Third line: I SOLVE. in vibrant coral red */}
-                  <div className="overflow-hidden">
-                    <motion.h2
-                      initial={{ y: '100%', opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="font-display font-black text-5xl sm:text-7xl lg:text-[88px] text-[#E64A38] tracking-tight leading-[0.92] select-none mt-1 sm:mt-2"
-                    >
-                      I SOLVE.
-                    </motion.h2>
-                  </div>
+        {/* RIGHT: Exact Typography & Core Values from Uploaded Forest Reference */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="flex-1 flex flex-col items-center justify-center text-center w-full max-w-2xl my-auto pb-2 lg:pb-12 order-1 lg:order-2"
+        >
+            {/* 1. "i am" in cursive script with 3 yellow spark rays */}
+            <div className="relative inline-flex items-center justify-center mb-1">
+              <span className="font-hand text-4xl sm:text-5xl md:text-6xl text-white tracking-wide drop-shadow-[0_3px_10px_rgba(0,0,0,0.35)] -rotate-3">
+                {t('i am', 'ខ្ញុំឈ្មោះ')}
+              </span>
+              {/* 3 Yellow Spark Rays */}
+              <svg
+                width="38"
+                height="38"
+                viewBox="0 0 40 40"
+                fill="none"
+                className=" -mt-6 -ml-1 text-[#f7e600] drop-shadow-sm"
+              >
+                <line x1="8" y1="22" x2="14" y2="8" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+                <line x1="15" y1="26" x2="27" y2="15" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+                <line x1="18" y1="32" x2="32" y2="28" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+              </svg>
+            </div>
 
-                  {/* Multidisciplinary subtitle */}
-                  <motion.p
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.65 }}
-                    className="text-base sm:text-lg text-neutral-700 font-normal leading-relaxed max-w-xl mt-6 sm:mt-8"
-                  >
-                    A multidisciplinary developer and designer crafting digital experiences that are functional, meaningful, and unforgettable.
-                  </motion.p>
+            {/* 2. "SOVANNAREACH" (White + Sky Blue Bold Italic) */}
+            <div className="relative inline-block">
+              <h1
+                className={`font-sans font-black ${
+                  lang === 'km'
+                    ? 'not-italic text-3xl sm:text-5xl md:text-6xl leading-[1.55] py-1'
+                    : 'italic text-4xl sm:text-6xl md:text-7xl leading-none'
+                } tracking-tight uppercase drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]`}
+              >
+                <span className="text-white">{lang === 'km' ? 'ធួន ' : 'SOVANNA'}</span>
+                <span className="text-[#25b2ff]">{lang === 'km' ? 'សុវណ្ណារាជ' : 'REACH'}</span>
+              </h1>
 
-                  {/* Action buttons & Availability Status Row */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.75 }}
-                    className="pt-6 sm:pt-8 flex flex-wrap items-center gap-5 sm:gap-8"
-                  >
-                    {/* Primary Button: Solid Coral-Red VIEW MY WORK */}
-                    <button
-                      id="hero-cta-view-work"
-                      onClick={onViewWork}
-                      className="px-6 sm:px-8 py-3.5 sm:py-4 bg-[#E64A38] hover:bg-[#d23f2e] text-white font-mono font-bold text-xs sm:text-sm tracking-widest uppercase transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-retro flex items-center space-x-2.5 cursor-pointer group"
-                    >
-                      <span>VIEW MY WORK</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </button>
+              {/* Curved Yellow Swoosh Underline */}
+              <svg
+                viewBox="0 0 500 26"
+                fill="none"
+                className="w-[92%] mx-auto mt-1 sm:mt-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
+              >
+                <path
+                  d="M 8 18 Q 250 4 492 18"
+                  stroke="#f7e600"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
 
-                    {/* Secondary Status Tag: AVAILABLE FOR FREELANCE / OPEN TO EXCITING PROJECTS */}
-                    <div className="flex flex-col justify-center select-none">
-                      <div className="flex items-center space-x-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                        <span className="font-mono text-xs font-bold tracking-wider text-neutral-900 uppercase">
-                          AVAILABLE FOR FREELANCE
+            {/* 3. "JUNIOR SOFTWARE DEVELOPER" Subtitle */}
+            <p className="mt-3 sm:mt-4 font-sans font-semibold text-xs sm:text-base md:text-lg tracking-[0.28em] text-white uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
+              {t('JUNIOR SOFTWARE DEVELOPER', 'អ្នកអភិវឌ្ឍន៍កម្មវិធី និងគេហទំព័រ')}
+            </p>
+
+            {/* 4. Four Pillars: Responsible | Focused | Teamwork | Learning (Chamfered Border Wrapper) */}
+            <div
+              className="mt-7 sm:mt-9 w-full max-w-xl p-[1px] bg-white/35 shadow-[0_18px_40px_rgba(0,0,0,0.28)]"
+              style={{
+                clipPath:
+                  'polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)'
+              }}
+            >
+              <div
+                className="w-full bg-black/30 backdrop-blur-md px-3 sm:px-6 py-4 sm:py-5"
+                style={{
+                  clipPath:
+                    'polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px)'
+                }}
+              >
+                <div className="grid grid-cols-4 divide-x divide-white/30">
+                  {coreValues.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.label}
+                        className="flex flex-col items-center justify-center px-1.5 sm:px-3 group"
+                      >
+                        <Icon
+                          strokeWidth={1.75}
+                          className="w-7 h-7 sm:w-9 sm:h-9 text-white mb-2 group-hover:text-[#f7e600] group-hover:scale-110 transition-all duration-300"
+                        />
+                        <span className="font-mono text-[10px] sm:text-xs font-medium text-white/95 tracking-[0.08em] uppercase">
+                          {item.label}
                         </span>
                       </div>
-                      <div className="relative inline-block mt-0.5 self-start">
-                        <span className="font-mono text-[11px] tracking-wider text-neutral-600 font-semibold uppercase">
-                          OPEN TO EXCITING PROJECTS
-                        </span>
-                        {/* Hand-drawn sketch squiggle underline */}
-                        <svg
-                          className="w-full h-2 text-neutral-700 mt-[-1px]"
-                          viewBox="0 0 160 8"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M2 5C45 1.5 115 6.5 158 3" />
-                        </svg>
-                      </div>
-                    </div>
-                  </motion.div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Modernist Graphic Backdrop, Portrait, Geometric Icons & Badges (5 cols) */}
-            <div className="lg:col-span-5 relative flex items-center justify-center min-h-[460px] sm:min-h-[520px] lg:min-h-[560px]">
-              {/* Graphic Backdrop Elements */}
-              
-              {/* 1. Tall Vibrant Red Rectangular Block */}
-              <motion.div
-                initial={{ scaleY: 0, originY: 1 }}
-                animate={{ scaleY: 1 }}
-                transition={{ duration: 0.7, delay: 0.3, ease: 'easeOut' }}
-                className="absolute top-0 right-16 sm:right-24 md:right-28 w-44 sm:w-56 h-[400px] sm:h-[480px] bg-[#E64A38] z-0 rounded-none shadow-sm"
-                aria-hidden="true"
-              />
-
-              {/* 2. Soft Warm Cream Circular Disc */}
-              <motion.div
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="absolute bottom-2 left-6 sm:left-10 w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-[#EFE9DC] z-0 pointer-events-none"
-                aria-hidden="true"
-              />
-
-              {/* 3. Golden Yellow Vertical Accent Block on Far Right */}
-              <motion.div
-                initial={{ scaleY: 0, originY: 1 }}
-                animate={{ scaleY: 1 }}
-                transition={{ duration: 0.6, delay: 0.45 }}
-                className="absolute bottom-10 right-2 sm:right-6 w-16 sm:w-20 h-44 sm:h-56 bg-[#EAB308] z-0 rounded-none"
-                aria-hidden="true"
-              />
-
-              {/* 4. Framed Wireframe Globe Box in Top Right */}
-              <motion.div
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.6, type: 'spring' }}
-                className="absolute top-4 sm:top-6 right-2 sm:right-6 w-14 h-14 sm:w-16 sm:h-16 border border-neutral-900 bg-[#F8F5EE]/80 flex items-center justify-center z-20 shadow-sm"
-                title="Global & Digital Reach"
+            {/* 5. Chamfered Action Buttons (Matched to About Me Border & Style) */}
+            <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+              {/* Chamfered Primary Button (Same Polygon Cut-Corner as "READ THE STORY") */}
+              <button
+                onClick={onViewWork}
+                className="group bg-[#25b2ff] hover:bg-[#136f82] text-white font-mono text-xs sm:text-[13px] font-semibold tracking-[0.12em] uppercase px-6 py-3.5 flex items-center space-x-2.5 shadow-[0_10px_25px_rgba(37,178,255,0.35)] transition-colors duration-300 cursor-pointer"
+                style={{
+                  clipPath:
+                    'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)'
+                }}
               >
-                <Globe className="w-8 h-8 sm:w-9 sm:h-9 text-neutral-900 stroke-[1.2]" />
-              </motion.div>
+                <span>{t('EXPLORE MY PROJECTS', 'មើលគម្រោងរបស់ខ្ញុំ')}</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </button>
 
-              {/* 5. Delicate Triangular Dot Grid */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.7 }}
-                className="absolute top-24 sm:top-28 right-4 sm:right-8 flex flex-col items-end space-y-1.5 z-10 select-none"
-                aria-hidden="true"
+              {/* Sharp Rectangular Outlined Secondary Button (Same Border Style as C3 DIPLOMA / TEAMWORK) */}
+              <button
+                onClick={onContact}
+                className="border border-white/55 hover:border-[#facc15] bg-black/25 hover:bg-black/45 backdrop-blur-md px-6 py-3.5 font-mono text-xs sm:text-[13px] font-medium tracking-[0.12em] text-white hover:text-[#facc15] uppercase transition-colors duration-300 cursor-pointer"
               >
-                <span className="w-1 h-1 rounded-full bg-neutral-600" />
-                <div className="flex space-x-1.5">
-                  <span className="w-1 h-1 rounded-full bg-neutral-600" />
-                  <span className="w-1 h-1 rounded-full bg-neutral-600" />
-                </div>
-                <div className="flex space-x-1.5">
-                  <span className="w-1 h-1 rounded-full bg-neutral-600" />
-                  <span className="w-1 h-1 rounded-full bg-neutral-600" />
-                  <span className="w-1 h-1 rounded-full bg-neutral-600" />
-                </div>
-                <div className="flex space-x-1.5">
-                  <span className="w-1 h-1 rounded-full bg-neutral-600" />
-                  <span className="w-1 h-1 rounded-full bg-neutral-600" />
-                  <span className="w-1 h-1 rounded-full bg-neutral-600" />
-                  <span className="w-1 h-1 rounded-full bg-neutral-600" />
-                </div>
-              </motion.div>
-
-              {/* 6. Vertical 3-Color Palette Chip */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: 0.75 }}
-                className="absolute bottom-28 sm:bottom-32 right-3 sm:right-6 flex flex-col space-y-1.5 z-20"
-                aria-hidden="true"
-              >
-                <span className="w-2.5 h-4 bg-[#E64A38] rounded-xs shadow-xs" />
-                <span className="w-2.5 h-4 bg-[#EAB308] rounded-xs shadow-xs" />
-                <span className="w-2.5 h-4 bg-neutral-950 rounded-xs shadow-xs" />
-              </motion.div>
-
-              {/* 7. Looping Hand-Drawn Arrow pointing to Black Minimalist Staircase */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.8 }}
-                className="absolute bottom-1 right-1 sm:right-3 flex items-end space-x-1 z-20 select-none"
-                aria-hidden="true"
-              >
-                <svg
-                  className="w-10 h-10 sm:w-12 sm:h-12 text-neutral-900 shrink-0"
-                  viewBox="0 0 50 50"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                >
-                  <path d="M6 22C16 8 30 10 34 26C35 30 36 36 32 40" />
-                  <path d="M26 36L32 41L37 35" strokeLinejoin="round" />
-                </svg>
-
-                {/* Minimalist 3-tier black staircase */}
-                <div className="flex items-end shrink-0">
-                  <div className="w-3.5 h-3.5 bg-neutral-950" />
-                  <div className="w-3.5 h-7 bg-neutral-950" />
-                  <div className="w-3.5 h-11 bg-neutral-950" />
-                </div>
-              </motion.div>
-
-              {/* 8. Developer Portrait */}
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 w-full max-w-[340px] sm:max-w-[390px] flex justify-center items-end self-end pt-8"
-              >
-                <div className="relative w-full aspect-[3/4] max-h-[460px] sm:max-h-[520px] overflow-hidden rounded-lg">
-                  <img
-                    src={heroPortrait}
-                    alt="Thoun Sovannareach - Developer & Designer"
-                    className="w-full h-full object-cover object-top"
-                  />
-                  {/* Subtle vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#F8F5EE]/40 via-transparent to-transparent pointer-events-none" />
-                </div>
-
-                {/* 9. Floating Tilted Dark Badge across chest / lower torso */}
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                    rotate: -4,
-                    y: [0, -4, 0]
-                  }}
-                  transition={{
-                    opacity: { duration: 0.5, delay: 0.65 },
-                    scale: { duration: 0.5, delay: 0.65, type: 'spring' },
-                    rotate: { duration: 0.5, delay: 0.65 },
-                    y: {
-                      repeat: Infinity,
-                      repeatType: 'reverse',
-                      duration: 3.5,
-                      ease: 'easeInOut'
-                    }
-                  }}
-                  className="absolute bottom-6 sm:bottom-10 left-2 sm:left-4 z-30 bg-[#171717] text-white border border-white/90 px-4 py-3 sm:px-5 sm:py-3.5 shadow-2xl hover:rotate-0 transition-transform duration-200 select-none cursor-default"
-                  style={{ transformOrigin: 'left center' }}
-                >
-                  <div className="flex items-start justify-between space-x-4">
-                    <div className="font-mono text-xs sm:text-[13px] font-bold tracking-widest leading-relaxed text-neutral-100">
-                      <div>DEVELOPER</div>
-                      <div>DESIGNER</div>
-                      <div>PROBLEM SOLVER</div>
-                    </div>
-                    {/* Golden 8-point geometric star */}
-                    <svg
-                      className="w-5 h-5 sm:w-6 sm:h-6 text-[#EAB308] shrink-0 fill-current mt-0.5 animate-spin-slow"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 0L13.5 8.5L22 7L15.5 13L21 20L13 16.5L12 24L11 16.5L3 20L8.5 13L2 7L10.5 8.5L12 0Z" />
-                    </svg>
-                  </div>
-                </motion.div>
-              </motion.div>
+                {t('CONTACT ME', 'ទាក់ទងមកខ្ញុំ')}
+              </button>
             </div>
-          </div>
         </motion.div>
+
       </div>
+
+      {/* =========================================================================
+          5. FULL-SCREEN NAVIGATION MENU MODAL
+         ========================================================================= */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 bg-[#0d2616]/95 backdrop-blur-xl text-white flex flex-col justify-between p-6 sm:p-12 pointer-events-auto"
+          >
+            <div className="flex items-center justify-between max-w-7xl mx-auto w-full">
+              <span className="font-mono text-xs tracking-[0.3em] uppercase text-[#76c84d]">
+                SOVANNAREACH // INDEX
+              </span>
+              <button
+                onClick={() => setIsMenuOpen(false)}
+                className="p-2 rounded-full hover:bg-white/10 text-white transition-colors cursor-pointer"
+                aria-label="Close menu"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="max-w-4xl mx-auto w-full my-auto flex flex-col space-y-4 sm:space-y-6">
+              {[
+                { id: 'hero', label: '01. HOME // FOREST HERO', icon: Sparkles },
+                { id: 'about', label: '02. ABOUT ME // STORY', icon: User },
+                { id: 'skills', label: '03. SKILLS // TOOLBOX', icon: Wrench },
+                { id: 'projects', label: '04. SELECTED WORKS // PROJECTS', icon: FolderKanban },
+                { id: 'journey', label: '05. TIMELINE // EXPERIENCE', icon: Clock },
+                { id: 'education', label: '06. EDUCATION // PSE WMAD', icon: BookOpen },
+                { id: 'contact', label: '07. GET IN TOUCH // HIRE', icon: Mail }
+              ].map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <motion.button
+                    key={item.id}
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35, delay: index * 0.05 }}
+                    onClick={() => handleJump(item.id)}
+                    className="group flex items-center justify-between text-left py-2 border-b border-white/15 hover:border-[#25b2ff] transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center space-x-4">
+                      <Icon className="w-5 h-5 text-[#25b2ff] group-hover:scale-125 transition-transform" />
+                      <span className="font-display font-black text-2xl sm:text-4xl md:text-5xl tracking-tight text-white/80 group-hover:text-white group-hover:translate-x-3 transition-all">
+                        {item.label}
+                      </span>
+                    </div>
+                    <ExternalLink className="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity text-[#f7e600]" />
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            <div className="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-white/50 pt-6 border-t border-white/15">
+              <span>© {new Date().getFullYear()} THOUN SOVANNAREACH</span>
+              <span className="mt-2 sm:mt-0">PHNOM PENH, CAMBODIA • JUNIOR SOFTWARE DEVELOPER</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

@@ -1,37 +1,40 @@
-import React, { useEffect } from 'react';
-import { Project } from '../types';
-import { Tape, PolaroidPhoto } from './RetroSticker';
-import { 
-  X, 
-  ArrowLeft, 
-  ExternalLink, 
-  Github, 
-  CheckCircle, 
-  AlertCircle, 
-  Target, 
-  UserCheck, 
-  Clock, 
-  Users, 
+import React, { useEffect } from "react";
+import { Project } from "../types";
+import { Tape, PolaroidPhoto } from "./RetroSticker";
+import {
+  X,
+  ArrowLeft,
+  ExternalLink,
+  Github,
+  CheckCircle,
+  AlertCircle,
+  Target,
+  UserCheck,
+  Clock,
+  Users,
   Calendar,
   Sparkles,
-  Layers
-} from 'lucide-react';
+  Layers,
+} from "lucide-react";
 
 interface ProjectDetailModalProps {
   project: Project | null;
   onClose: () => void;
 }
 
-export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project, onClose }) => {
+export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
+  project,
+  onClose,
+}) => {
   // Lock body scroll when modal is open
   useEffect(() => {
     if (project) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [project]);
 
@@ -62,6 +65,17 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
           </div>
 
           <div className="flex items-center space-x-2">
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center space-x-1 px-3 py-1 bg-[#136f82] hover:bg-[#0e5a6a] border border-neutral-900 rounded text-xs font-mono font-bold text-white shadow-retro-sm transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>LIVE DEMO</span>
+              </a>
+            )}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
@@ -296,7 +310,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                       src={shot.src}
                       alt={shot.title}
                       caption={shot.title}
-                      tapeColor={idx % 2 === 0 ? 'yellow' : 'blue'}
+                      tapeColor={idx % 2 === 0 ? "yellow" : "blue"}
                       angle={idx % 2 === 0 ? -1.5 : 1.5}
                       imageClassName="h-60 sm:h-72 w-full"
                     />
@@ -319,6 +333,17 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
             </button>
 
             <div className="flex items-center space-x-3">
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 bg-[#f2871c] hover:bg-[#d97311] border border-neutral-900 text-white rounded font-mono text-xs font-bold shadow-retro-sm flex items-center space-x-1.5 transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span>VISIT LIVE SITE</span>
+                </a>
+              )}
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}

@@ -2,6 +2,334 @@ import { Project } from '../types';
 
 export const PROJECTS: Project[] = [
   {
+    id: 'craft-beer-festival-2026',
+    title: 'CRAFT BEER FESTIVAL 2026',
+    subtitle: 'Great Cambodian Craft Beer Festival 2026 — Live voting, 13 breweries & event schedule platform.',
+    year: '2026',
+    category: 'Web',
+    featured: true,
+    accentColor: '#00a896',
+    image: '/craft-beer-festival.png',
+    description:
+      "Interactive event and live community voting web platform built for the Great Cambodian Craft Beer Festival 2026 at Coconut Park Koh Pich, Phnom Penh. Features 13 exceptional breweries, real-time festival voting, live entertainment schedule, awards, sponsors, and an admin management portal.",
+    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Vercel', 'Live Voting', 'Admin Portal'],
+    demoUrl: 'https://hackathoncrownbeer.vercel.app/',
+    githubUrl: 'https://github.com/fun-developer',
+    caseStudy: {
+      overview:
+        "The Great Cambodian Craft Beer Festival 2026 platform was created to power Cambodia's premier craft beer festival at Coconut Park Koh Pich, Phnom Penh (January 31, 2026). It connects festival attendees with 13 local craft breweries, live music & DJ schedules, real-time audience beer voting, award ceremonies, and sponsor showcases.",
+      problem:
+        'Festival attendees needed a fast, mobile-friendly digital companion to explore participating breweries, check stage & DJ schedules throughout the day, and cast live votes to crown the festival winner without paper ballots.',
+      goal:
+        'Build and deploy a responsive, high-speed web application on Vercel featuring brewery discovery cards, real-time voting flows, interactive event schedules, and a dedicated Admin dashboard.',
+      role: 'Full-Stack Web Developer (Hackathon Project)',
+      timeline: 'January 2026',
+      team: 'Hackathon Development Team',
+      keyFeatures: [
+        'Meet the Breweries directory showcasing 13 exceptional craft breweries from across Cambodia and their unique stories',
+        'Live Audience Voting ("Vote Now") enabling attendees to rate and crown the winner of the festival',
+        'Interactive Event Schedule covering live music, DJ sets, and award ceremonies from 2:00 PM to 12:00 AM',
+        'Dedicated Awards, Sponsor showcase, and Admin portal for real-time festival management',
+        'Deployed live on Vercel with instant page navigation and responsive mobile/desktop layout'
+      ],
+      developmentProcess: [
+        'Designed a clean, high-contrast festival UI featuring vibrant teal (#00a896), deep navy typography, and warm amber-orange (#f2871c) Vote CTAs.',
+        'Engineered modular views for Home, Breweries, Schedule, Awards, Sponsor, and Admin navigation.',
+        'Built interactive voting and schedule components optimized for both mobile festival-goers and desktop screens.',
+        'Deployed production build on Vercel (https://hackathoncrownbeer.vercel.app/) for seamless live access.'
+      ],
+      challengesAndLearning: [
+        'Hackathon Speed & Polish: Delivered a complete multi-page festival experience including Admin controls and live voting under tight hackathon deadlines.',
+        'Mobile-First Event UX: Ensured one-tap access to Vote Now and Event Schedule for attendees on the move at Coconut Park Koh Pich.'
+      ],
+      impactMetrics: [
+        { label: 'Featured Breweries', value: '13', note: 'Cambodian craft breweries profiled' },
+        { label: 'Event Window', value: '10 Hrs', note: '2:00 PM – 12:00 AM live schedule coverage' },
+        { label: 'Deployment', value: 'Live', note: 'Hosted on Vercel at hackathoncrownbeer.vercel.app' }
+      ],
+      screenshots: [
+        {
+          title: 'Great Cambodian Craft Beer Festival 2026 — Home & Live Voting',
+          caption: 'Landing showcase featuring event details (January 31, 2026 at Coconut Park Koh Pich), Vote Now CTA, and quick cards for Breweries, Schedule, and Voting.',
+          src: '/craft-beer-festival.png'
+        }
+      ]
+    }
+  },
+  {
+    id: 'nagabalm-management-system',
+    title: 'NAGABALM MANAGEMENT SYSTEM',
+    subtitle: 'Full-stack CRUD management dashboard for a real company, solving actual business problems with employee and product management.',
+    year: '2025',
+    category: 'Full-Stack',
+    featured: true,
+    accentColor: '#EA580C',
+    image: '/nagabalm-management.jpg',
+    description:
+      'Full-stack CRUD management dashboard and brand web platform built for Naga Balm (thenagabalm.com), solving real business operations with employee administration, product catalog management, and bilingual Khmer/English customer experiences.',
+    technologies: ['React.js', 'Full-Stack CRUD', 'Product Management', 'Employee Management', 'RESTful API', 'Tailwind CSS'],
+    demoUrl: 'https://www.thenagabalm.com/en',
+    githubUrl: 'https://github.com/fun-developer',
+    caseStudy: {
+      overview:
+        'Nagabalm Management System is a full-stack CRUD management dashboard and digital brand platform created for Naga Balm (Cambodia’s traditional & modern pain-relief balm and liniment oil company). It streamlines internal business operations through centralized employee management, product inventory CRUD workflows, and a high-impact public storefront.',
+      problem:
+        'Managing growing product lines, retail distribution locations ("Where to Find"), and internal employee records across disconnected spreadsheets created operational bottlenecks for the Naga Balm team.',
+      goal:
+        'Deliver a unified full-stack CRUD management dashboard and public web experience that empowers staff to create, read, update, and manage products, employees, and store locations seamlessly.',
+      role: 'Full-Stack Web Developer',
+      timeline: '2025',
+      team: 'Development Team',
+      keyFeatures: [
+        'Full-stack CRUD management dashboard for creating, updating, and organizing Naga Balm products and inventory',
+        'Employee management module supporting staff roles, directory administration, and operational workflows',
+        'Bilingual product showcase (English & Khmer) highlighting signature lines like Energizing Liniment Oil (ប្រេងរឹត)',
+        'Interactive "Where to Find" retail locator, FAQ, and brand storytelling experience',
+        'Live production deployment accessible at https://www.thenagabalm.com/en'
+      ],
+      developmentProcess: [
+        'Collaborated with Naga Balm stakeholders to map out core business requirements for product and employee CRUD workflows.',
+        'Designed a bold, athletic brand aesthetic pairing clean navigation pills with high-contrast imagery and warm orange/gold accents.',
+        'Engineered full-stack CRUD endpoints and responsive administrative tables for real-time product and staff updates.',
+        'Deployed and optimized the production platform for fast performance across desktop and mobile devices.'
+      ],
+      challengesAndLearning: [
+        'Real-World Business Operations: Building a full-stack system for an active consumer brand reinforced strict data validation and intuitive admin UX so non-technical staff can manage products effortlessly.',
+        'Bilingual Typography & Media: Balanced bold Khmer display script (ប្រេងរឹត) alongside modern English headlines.'
+      ],
+      impactMetrics: [
+        { label: 'Core Modules', value: 'CRUD', note: 'End-to-end Employee & Product Management' },
+        { label: 'Client Type', value: 'Real Brand', note: 'Built for Naga Balm Cambodia' },
+        { label: 'Deployment', value: 'Live', note: 'Online at www.thenagabalm.com/en' }
+      ],
+      screenshots: [
+        {
+          title: 'Naga Balm — Brand & Product Showcase (thenagabalm.com/en)',
+          caption: 'Hero showcase featuring Naga Balm Energizing Liniment Oil (ប្រេងរឹត), product navigation, and bilingual support.',
+          src: '/nagabalm-management.jpg'
+        }
+      ]
+    }
+  },
+  {
+    id: 'weather-application',
+    title: 'WEATHER APPLICATION',
+    subtitle: 'Real-time weather application with location-based forecasts and interactive UI.',
+    year: '2025',
+    category: 'Web',
+    featured: true,
+    accentColor: '#F97316',
+    image: '/weather-application.jpg',
+    description:
+      'Real-time weather application (Weather Cambodia) with location-based forecasts, live temperature and atmospheric metrics, high/low and sunrise/sunset tracking, and an interactive atmospheric UI deployed on Vercel.',
+    technologies: ['React.js', 'Weather API', 'JavaScript', 'Tailwind CSS', 'Vercel', 'Responsive UI'],
+    demoUrl: 'https://weather-app-six-pi-46.vercel.app/',
+    githubUrl: 'https://github.com/fun-developer',
+    caseStudy: {
+      overview:
+        'Weather Application (Weather Cambodia) is a real-time weather and forecast web platform delivering location-based meteorological data for Phnom Penh and cities across Cambodia and worldwide. It pairs a dramatic atmospheric backdrop with an instant, easy-to-scan weather dashboard card.',
+      problem:
+        'Many weather portals overwhelm users with cluttered ads and dense tables when they simply want to check current temperature, sky conditions, feels-like index, daily high/low, and sunrise/sunset times at a glance.',
+      goal:
+        'Design and build a fast, atmospheric real-time weather web application with location-based forecasts, clean visual hierarchy, and instant live deployment on Vercel.',
+      role: 'Frontend Web Developer & UI Designer',
+      timeline: '2025',
+      team: 'Web Development Project',
+      keyFeatures: [
+        'Real-time location-based weather card displaying current temperature (31°), sky condition (Scattered Clouds), and feels-like temperature',
+        'Daily High / Low temperature comparison and Sunrise / Sunset schedule indicators with custom color-coded icons',
+        'Multi-section navigation architecture (Home, About Us, Gallery, Blog, FAQ, Contact) with quick "Get Info" and "More Info" CTAs',
+        'Atmospheric dark-sky visual theme with high-contrast typography and glassmorphic forecast metrics',
+        'Deployed live on Vercel for fast, responsive access across mobile and desktop browsers'
+      ],
+      developmentProcess: [
+        'Designed a cinematic dark-cloud hero interface that highlights live weather numbers and forecast icons with maximum contrast.',
+        'Integrated real-time weather data fetching and formatted daily temperature ranges, feels-like metrics, and astronomical times.',
+        'Built responsive layout views ensuring the live forecast panel remains crisp on both mobile screens and widescreen monitors.',
+        'Deployed the production application to Vercel at weather-app-six-pi-46.vercel.app.'
+      ],
+      challengesAndLearning: [
+        'Real-Time API State & Formatting: Structured asynchronous weather API responses into clear, human-friendly temperature and time indicators.',
+        'Atmospheric Visual Hierarchy: Balanced dramatic storm-cloud photography with legible typography and warm orange accent buttons.'
+      ],
+      impactMetrics: [
+        { label: 'Forecast Data', value: 'Real-Time', note: 'Live temperature, High/Low & Sunrise/Sunset' },
+        { label: 'Focus Region', value: 'Cambodia', note: 'Phnom Penh & location-based forecasts' },
+        { label: 'Deployment', value: 'Live', note: 'Hosted on Vercel at weather-app-six-pi-46.vercel.app' }
+      ],
+      screenshots: [
+        {
+          title: 'Weather Cambodia — Real-Time Forecast Dashboard',
+          caption: 'Hero view displaying live Phnom Penh weather (31° Scattered Clouds, High 33° / Low 29°, Sunrise 6:00 AM / Sunset 6:00 PM).',
+          src: '/weather-application.jpg'
+        }
+      ]
+    }
+  },
+  {
+    id: 'interior-design-website',
+    title: 'INTERIOR DESIGN WEBSITE',
+    subtitle: 'Modern interior design showcase website with elegant animations and responsive design.',
+    year: '2025',
+    category: 'Web',
+    featured: true,
+    accentColor: '#1E40AF',
+    image: '/interior-design-website.jpg',
+    description:
+      'Modern interior design showcase website built for Studio Interior Design Company ("The Oaks Project"), featuring architectural photo tours, curated homeware & furnishings collections, elegant animations, and a fully responsive multi-page design deployed on Vercel.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'UI/UX', 'Vercel'],
+    demoUrl: 'https://interior-design-lac.vercel.app/',
+    githubUrl: 'https://github.com/fun-developer',
+    caseStudy: {
+      overview:
+        'Interior Design Website is a multidisciplinary interior design firm showcase, lifestyle destination, and homewares & furnishings web platform. Centered around "The Oaks Project — A masterful blend of modern and traditional," it highlights curated residential spaces, design services, seasonal trends, and shop collections.',
+      problem:
+        'Interior design studios need a visually refined, fast-loading portfolio where prospective clients can take virtual photo tours, browse furnishings and homewares, and explore services without cluttered navigation.',
+      goal:
+        'Create a modern, responsive interior design showcase website with smooth animations, clear visual storytelling, circular category highlights (Services, Trends, Select, Spring, For Sale, About Us, FAQ), and instant Vercel hosting.',
+      role: 'Frontend Web Developer & UI/UX Designer',
+      timeline: '2025',
+      team: 'Web Development Project',
+      keyFeatures: [
+        'Full-width architectural hero banner ("The Oaks Project is Here") with frosted overlay card and "Take a Photo Tour" CTA',
+        'Centered brand navigation bar connecting Home, About, Services, Project, FAQ, Blog, Shop, and Contact pages',
+        'Visual circular quick-discovery highlights for Services, Trends, Select, Spring collections, For Sale items, About Us, and FAQ',
+        'Smooth scroll transitions, hover animations, and responsive layout tailored for desktop, tablet, and mobile screens',
+        'Deployed live on Vercel at interior-design-lac.vercel.app'
+      ],
+      developmentProcess: [
+        'Crafted an editorial interior design layout combining serif typography, soft sage-blue room photography, and royal-blue / gold accents.',
+        'Structured multi-section navigation and circular visual category thumbnails for intuitive browsing.',
+        'Implemented responsive CSS grid/flexbox layouts and smooth UI transitions across viewports.',
+        'Deployed and verified production build on Vercel (https://interior-design-lac.vercel.app/).'
+      ],
+      challengesAndLearning: [
+        'Visual Balance & Photography Presentation: Maintained crisp aspect ratios and high readability over bright interior photography using translucent glass overlays.',
+        'Multi-Page Architecture: Organized services, project galleries, blog content, shop categories, and FAQs into a cohesive user journey.'
+      ],
+      impactMetrics: [
+        { label: 'Core Sections', value: '8 Pages', note: 'Home, About, Services, Project, FAQ, Blog, Shop & Contact' },
+        { label: 'Design Focus', value: 'Responsive', note: 'Modern & traditional interior showcase' },
+        { label: 'Deployment', value: 'Live', note: 'Hosted on Vercel at interior-design-lac.vercel.app' }
+      ],
+      screenshots: [
+        {
+          title: 'Interior Design Website — The Oaks Project Showcase',
+          caption: 'Hero showcase featuring "The Oaks Project is Here — A masterful blend of modern and traditional" and circular discovery categories.',
+          src: '/interior-design-website.jpg'
+        }
+      ]
+    }
+  },
+  {
+    id: 'furniture-company',
+    title: 'FURNITURE COMPANY',
+    subtitle: 'E-commerce style furniture showcase with product galleries and modern UI.',
+    year: '2025',
+    category: 'Web',
+    featured: true,
+    accentColor: '#7C2D12',
+    image: '/furniture-company.jpg',
+    description:
+      'E-commerce style furniture showcase website (UrbanWood Designs — "Styled Furniture in Unique Style") featuring curated handcrafted product galleries (Star Clock, Wooden Stool, Creative Chair, Cone Lamp) and a modern responsive UI deployed on Vercel.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'E-Commerce UI', 'Responsive Design', 'Vercel'],
+    demoUrl: 'https://team1-furniture-company.vercel.app/index.html',
+    githubUrl: 'https://github.com/fun-developer',
+    caseStudy: {
+      overview:
+        'Furniture Company (UrbanWood Designs) is an e-commerce style furniture showcase website built around "Styled Furniture in Unique Style — Discover a world of comfort and style with our handcrafted furniture for every room." It highlights signature pieces including Star Clock, Wooden Stool, Creative Chair, and Cone Lamp.',
+      problem:
+        'Handcrafted furniture brands need a clean, distraction-free digital catalog where shoppers can immediately appreciate product craftsmanship and browse featured room items.',
+      goal:
+        'Build a responsive e-commerce style furniture showcase with clean white space, warm walnut-brown typography accents, structured product cards, promotional newsletter signup, and live Vercel deployment.',
+      role: 'Frontend Web Developer',
+      timeline: '2025',
+      team: 'Team 1 Web Development Project',
+      keyFeatures: [
+        'Editorial split hero ("Styled Furniture in Unique Style") with direct "Shop Now" CTA and featured 2x2 product gallery',
+        'Curated handcrafted product cards for Star Clock, Wooden Stool, Creative Chair, and Cone Lamp with outlined pill labels',
+        'Warm walnut-brown (#7C2D12) and amber brand palette complementing natural wood product photography',
+        'UrbanWood Designs brand footer with contact details, promotional discounts newsletter signup, and social links',
+        'Deployed live on Vercel at team1-furniture-company.vercel.app'
+      ],
+      developmentProcess: [
+        'Collaborated in a team environment to design and structure an e-commerce style furniture catalog.',
+        'Built responsive product grids and clean typographic hierarchy highlighting handcrafted wood and modern lighting pieces.',
+        'Tested layout responsiveness across mobile and desktop screens and deployed the production site on Vercel.'
+      ],
+      challengesAndLearning: [
+        'Team Collaboration & Git Workflow: Coordinated layout components and styling standards across team members to ship a unified storefront.',
+        'E-Commerce Product Presentation: Used high-key studio backgrounds and warm wood-toned borders to make each product pop.'
+      ],
+      impactMetrics: [
+        { label: 'Catalog Style', value: 'E-Commerce', note: 'Product galleries & modern storefront UI' },
+        { label: 'Collaboration', value: 'Team 1', note: 'Team-built web development project' },
+        { label: 'Deployment', value: 'Live', note: 'Hosted on Vercel at team1-furniture-company.vercel.app' }
+      ],
+      screenshots: [
+        {
+          title: 'Furniture Company — UrbanWood Designs Product Showcase',
+          caption: 'Hero and product gallery showcasing Star Clock, Wooden Stool, Creative Chair, and Cone Lamp.',
+          src: '/furniture-company.jpg'
+        }
+      ]
+    }
+  },
+  {
+    id: 'beauty-salon-website',
+    title: 'BEAUTY SALON WEBSITE',
+    subtitle: 'Elegant beauty salon website with service showcases and booking interface.',
+    year: '2025',
+    category: 'Web',
+    featured: true,
+    accentColor: '#EC4899',
+    image: '/beauty-salon-website.jpg',
+    description:
+      'Elegant beauty salon website ("The Power of Nature") featuring skincare and beauty service showcases, visual gallery, online product shop, blog, FAQ, and an interactive consultation & booking interface deployed on Vercel.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'UI/UX', 'Vercel'],
+    demoUrl: 'https://beauty-salon-website-omega.vercel.app/',
+    githubUrl: 'https://github.com/fun-developer',
+    caseStudy: {
+      overview:
+        'Beauty Salon Website is an elegant beauty and skincare web platform built around the theme "The Power of Nature." It combines soft pastel-pink brand navigation, editorial portrait photography, service showcases, a product shop, and a booking/contact interface.',
+      problem:
+        'Beauty and wellness salons need a warm, trustworthy digital presence where clients can explore treatments, browse gallery results, shop skincare products, and book appointments effortlessly.',
+      goal:
+        'Design and build a responsive, multi-page beauty salon website with service showcases, gallery views, shop integration, and live Vercel deployment.',
+      role: 'Frontend Web Developer & UI Designer',
+      timeline: '2025',
+      team: 'Web Development Project',
+      keyFeatures: [
+        'Full-screen editorial hero ("The Power of Nature") with high-contrast serif typography and beauty portrait photography',
+        'Pastel-pink brand header bar with custom salon crest logo and navigation for Home, About, Gallery, Shop, Blog, FAQ, and Contact',
+        'Highlighted gold "CONTACT" booking CTA button for quick appointment inquiries',
+        'Responsive layout and smooth transitions across desktop, tablet, and mobile devices',
+        'Deployed live on Vercel at beauty-salon-website-omega.vercel.app'
+      ],
+      developmentProcess: [
+        'Designed a soft rose-pink and warm taupe color palette paired with classic editorial serif headlines.',
+        'Built multi-section navigation covering salon services, gallery portfolios, product showcases, and customer FAQs.',
+        'Optimized responsive breakpoints and deployed the live production build on Vercel.'
+      ],
+      challengesAndLearning: [
+        'Brand Aesthetics & Typography: Paired delicate pastel navigation with rich photography and bold serif display titles for a luxury salon feel.',
+        'User Journey to Booking: Kept the Contact / Booking CTA persistently accessible in the header across all pages.'
+      ],
+      impactMetrics: [
+        { label: 'Core Sections', value: '7 Pages', note: 'Home, About, Gallery, Shop, Blog, FAQ & Contact' },
+        { label: 'Experience', value: 'Responsive', note: 'Service showcases & booking interface' },
+        { label: 'Deployment', value: 'Live', note: 'Hosted on Vercel at beauty-salon-website-omega.vercel.app' }
+      ],
+      screenshots: [
+        {
+          title: 'Beauty Salon Website — The Power of Nature Hero',
+          caption: 'Hero showcase featuring the salon brand header, service navigation, and "The Power of Nature" editorial banner.',
+          src: '/beauty-salon-website.jpg'
+        }
+      ]
+    }
+  },
+  {
     id: 'fintrack',
     title: 'FINTRACK',
     subtitle: 'Finance tracking app for freelancers and small teams.',

@@ -6,29 +6,38 @@ import { Skills } from './components/Skills';
 import { FeaturedProjects } from './components/FeaturedProjects';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
+import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { IntroLoader } from './components/IntroLoader';
+import { LanguageProvider } from './context/LanguageContext';
 import { Project } from './types';
 import { PROJECTS } from './data/projects';
+import { motion, AnimatePresence } from 'motion/react';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [showStickyNav, setShowStickyNav] = useState<boolean>(false);
 
-  // Monitor scroll position to update active navbar tab
+  // Monitor scroll position to update active navbar tab & reveal sticky nav past hero
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['hero', 'about', 'projects', 'skills', 'journey', 'contact'];
-      const scrollPosition = window.scrollY + 200;
+      const scrollPosition = window.scrollY;
+      
+      // Reveal sticky navigation when scrolled past initial hero viewing area (~380px)
+      setShowStickyNav(scrollPosition > 380);
+
+      const sections = ['hero', 'about', 'skills', 'projects', 'journey', 'education', 'contact'];
+      const offset = scrollPosition + 220;
 
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
         if (el) {
           const top = el.offsetTop;
           const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
+          if (offset >= top && offset < top + height) {
             setActiveSection(sectionId);
             break;
           }
@@ -74,7 +83,7 @@ export default function App() {
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
     if (el) {
-      const yOffset = -70; // offset for sticky navbar
+      const yOffset = sectionId === 'hero' || sectionId === 'about' ? 0 : -70;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
@@ -91,58 +100,57 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#ebe8de] bg-dot-pattern flex flex-col font-body selection:bg-[#FDE047] selection:text-black">
-      {/* 0. INTRO BOOT ANIMATION (Runs automatically when opening or refreshing the page) */}
-      {showIntro && (
-        <IntroLoader onComplete={() => setShowIntro(false)} />
-      )}
+    <LanguageProvider>
+      <div className="min-h-screen bg-[#f4f7f8] flex flex-col font-body selection:bg-[#FDE047] selection:text-black">
+        {/* 0. INTRO BOOT ANIMATION (Smoothly dissolves to reveal Hero underneath) */}
+        {showIntro && (
+          <IntroLoader onComplete={() => setShowIntro(false)} />
+        )}
 
-      {/* Top Retro Browser Navigation (Only displayed after intro animation completes) */}
-      {/* Sticky at the App level too, with its own backdrop, so it stays pinned
-          to the top of the viewport as the page scrolls and content doesn't
-          show through underneath it */}
-      {!showIntro && (
-        <div className="sticky top-0 z-50 pt-3 pb-1 ">
-          <Navbar
-            activeSection={activeSection}
-            onNavigate={scrollToSection}
-            onOpenContact={() => scrollToSection('contact')}
-          />
-        </div>
-      )}
-
-      {/* Main Content Sections */}
-      <main className="flex-grow space-y-4 md:space-y-8 mt-2">
-        {/* 1. HERO SECTION (With staggered motion animations on reveal) */}
-        <Hero
-          onViewWork={() => scrollToSection('projects')}
-          onContact={() => scrollToSection('contact')}
+        {/* Minimal Edge-to-Edge Blurred Top Navbar */}
+        <Navbar
+          activeSection={activeSection}
+          onNavigate={scrollToSection}
+          onOpenContact={() => scrollToSection('contact')}
         />
 
-        {/* 2. ABOUT SECTION */}
-        <About />
+        {/* Main Content Sections */}
+        <main className="flex-grow">
+          {/* 1. HERO SECTION */}
+          <Hero
+            onViewWork={() => scrollToSection('projects')}
+            onContact={() => scrollToSection('contact')}
+            onNavigateSection={scrollToSection}
+          />
 
-        {/* 3. FEATURED WORKS / PROJECTS */}
-        <FeaturedProjects onSelectProject={handleSelectProject} />
+          {/* 2. ABOUT SECTION */}
+          <About />
 
-        {/* 4. SKILLS / TOOLBOX */}
-        <Skills />
+          {/* 3. SKILLS / TOOLBOX (Positioned Above Featured Projects) */}
+          <Skills />
 
-        {/* 5. EXPERIENCE / JOURNEY TIMELINE */}
-        <ExperienceTimeline />
+          {/* 4. FEATURED WORKS / PROJECTS */}
+          <FeaturedProjects onSelectProject={handleSelectProject} />
 
-        {/* 6. CONTACT SECTION */}
-        <Contact />
-      </main>
+          {/* 5. EXPERIENCE / JOURNEY TIMELINE */}
+          <ExperienceTimeline />
 
-      {/* 7. FOOTER */}
-      <Footer onNavigate={scrollToSection} />
+          {/* 6. EDUCATION SECTION */}
+          <Education />
 
-      {/* 8. PROJECT DETAIL MODAL (CASE STUDY PAGE) */}
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={handleCloseProject}
-      />
-    </div>
+          {/* 7. CONTACT SECTION */}
+          <Contact />
+        </main>
+
+        {/* 7. FOOTER */}
+        <Footer onNavigate={scrollToSection} />
+
+        {/* 8. PROJECT DETAIL MODAL */}
+        <ProjectDetailModal
+          project={selectedProject}
+          onClose={handleCloseProject}
+        />
+      </div>
+    </LanguageProvider>
   );
 }
