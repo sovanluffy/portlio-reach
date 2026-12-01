@@ -19,6 +19,8 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [introOpening, setIntroOpening] = useState<boolean>(false);
+  const [introVideoReady, setIntroVideoReady] = useState<boolean>(false);
   const [showStickyNav, setShowStickyNav] = useState<boolean>(false);
 
   // Monitor scroll position to update active navbar tab & reveal sticky nav past hero
@@ -102,9 +104,13 @@ export default function App() {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-[#f4f7f8] flex flex-col font-body selection:bg-[#FDE047] selection:text-black">
-        {/* 0. INTRO BOOT ANIMATION (Smoothly dissolves to reveal Hero underneath) */}
+        {/* 0. INTRO BOOT ANIMATION (Cinematic Zoom-In / Zoom-Out into Hero) */}
         {showIntro && (
-          <IntroLoader onComplete={() => setShowIntro(false)} />
+          <IntroLoader
+            onComplete={() => setShowIntro(false)}
+            onVideoReady={() => setIntroVideoReady(true)}
+            onStartOpening={() => setIntroOpening(true)}
+          />
         )}
 
         {/* Minimal Edge-to-Edge Blurred Top Navbar */}
@@ -121,7 +127,8 @@ export default function App() {
             onViewWork={() => scrollToSection('projects')}
             onContact={() => scrollToSection('contact')}
             onNavigateSection={scrollToSection}
-            isIntroDone={!showIntro}
+            isIntroDone={!showIntro || introVideoReady}
+            isHeroRevealed={!showIntro || introOpening}
           />
 
           {/* 2. ABOUT SECTION */}

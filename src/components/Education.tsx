@@ -361,23 +361,23 @@ export const Education: React.FC = () => {
                   'polygon(23px 0, 100% 0, 100% calc(100% - 23px), calc(100% - 23px) 100%, 0 100%, 0 23px)'
               }}
             >
-              {/* Top Section Header Row inside Card with Full-Width Navy Line (Matches Reference Image) */}
-              <div className="flex items-center justify-between pb-3.5 mb-8 border-b-[2px] border-[#0b1528]">
-                <div className="flex items-center space-x-2.5">
-                  <GraduationCap className="w-5 h-5 text-[#136f82] stroke-[2.2]" />
-                  <span className="font-mono text-sm sm:text-base font-extrabold tracking-[0.22em] text-[#0b1528] uppercase">
-                    EDUCATION
+              {/* Top Section Header Row inside Card with Full-Width Navy Line (Clean Mobile Stacking) */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 mb-6 sm:mb-8 border-b-[2px] border-[#0b1528]">
+                <div className="flex items-center space-x-2.5 shrink-0">
+                  <GraduationCap className="w-5 h-5 text-[#136f82] stroke-[2.2] shrink-0" />
+                  <span className="font-mono text-sm sm:text-base font-extrabold tracking-[0.16em] sm:tracking-[0.22em] text-[#0b1528] uppercase">
+                    {t('EDUCATION', 'ការអប់រំ')}
                   </span>
                 </div>
 
                 <span
-                  className="px-3 py-1 bg-[#facc15] text-[#0b1528] font-mono text-[10px] font-bold tracking-[0.12em] uppercase"
+                  className="self-start sm:self-auto px-3 py-1 bg-[#facc15] text-[#0b1528] font-mono text-[9.5px] sm:text-[10px] font-bold tracking-[0.1em] sm:tracking-[0.12em] uppercase whitespace-nowrap"
                   style={{
                     clipPath:
                       'polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)'
                   }}
                 >
-                  PSE INSTITUTE &amp; HIGH SCHOOL
+                  {t('PSE INSTITUTE & HIGH SCHOOL', 'វិទ្យាស្ថាន PSE និងវិទ្យាល័យ')}
                 </span>
               </div>
 

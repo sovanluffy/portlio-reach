@@ -1040,39 +1040,27 @@
 }
 
 /* ============================================================================
-   120FPS Pure GPU IntroLoader -> Hero Upward Light Curtain Reveal (ទាញទៅឡើងលើ)
+   120FPS Pure GPU IntroLoader -> Hero Cinematic Zoom-In / Zoom-Out Transition
    ============================================================================ */
-.intro-shutter-panel-up {
+.intro-zoom-stage {
   position: fixed;
   inset: 0;
   z-index: 100;
   background: #090a0f;
-  transform: translate3d(0, 0%, 0);
-  transition: transform 1.35s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+  opacity: 1;
+  transform: scale3d(1, 1, 1);
+  transition:
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  overflow: hidden;
 }
 
-.intro-shutter-panel-up.is-open {
-  transform: translate3d(0, -112%, 0);
-}
-
-.intro-shutter-beam-up {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -64px;
-  height: 66px;
-  pointer-events: none;
-  z-index: 60;
-  background: linear-gradient(
-    0deg,
-    rgba(37, 178, 255, 0) 0%,
-    rgba(37, 178, 255, 0.35) 55%,
-    rgba(250, 204, 21, 0.88) 88%,
-    #ffffff 100%
-  );
+.intro-zoom-stage.is-open {
+  opacity: 0;
+  transform: scale3d(1.22, 1.22, 1);
 }
 
 /* ============================================================================

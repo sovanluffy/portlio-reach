@@ -24,16 +24,16 @@ export const CVCardWithImage: React.FC = () => {
           }}
         >
           {/* Card Top Header */}
-          <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200/90">
-            <div className="flex items-center space-x-2">
-              <FileText className="w-4 h-4 text-[#136f82] stroke-[2.2]" />
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-200/90">
+            <div className="flex items-center space-x-2 shrink-0">
+              <FileText className="w-4 h-4 text-[#136f82] stroke-[2.2] shrink-0" />
               <span className="font-mono text-xs font-bold text-[#0b1528] uppercase tracking-[0.14em]">
                 {t('CURRICULUM VITAE', 'ប្រវត្តិរូបសង្ខេប (CV)')}
               </span>
             </div>
 
             <span
-              className="px-2.5 py-0.5 bg-[#facc15] text-[#0b1528] font-mono text-[10px] font-bold tracking-[0.12em] uppercase"
+              className="px-2.5 py-0.5 bg-[#facc15] text-[#0b1528] font-mono text-[10px] font-bold tracking-[0.12em] uppercase whitespace-nowrap"
               style={{
                 clipPath:
                   'polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px)'

@@ -26,9 +26,17 @@ interface HeroProps {
   onNavigateSection?: (sectionId: string) => void;
   /** Hero videos start downloading only after the IntroLoader finishes, so the intro video gets full bandwidth. */
   isIntroDone?: boolean;
+  /** Triggers the smooth zoom-out settle animation on Hero as IntroLoader zooms in and fades out. */
+  isHeroRevealed?: boolean;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onViewWork, onContact, onNavigateSection, isIntroDone = true }) => {
+export const Hero: React.FC<HeroProps> = ({
+  onViewWork,
+  onContact,
+  onNavigateSection,
+  isIntroDone = true,
+  isHeroRevealed = true
+}) => {
   const { lang, t } = useLanguage();
   const [isSoundOn, setIsSoundOn] = useState<boolean>(false);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
@@ -67,6 +75,7 @@ export const Hero: React.FC<HeroProps> = ({ onViewWork, onContact, onNavigateSec
     if (!isIntroDone) return;
     const vidA = videoARef.current;
     if (vidA) {
+      vidA.load();
       vidA.play().catch(() => {});
     }
   }, [isIntroDone]);
@@ -140,7 +149,6 @@ export const Hero: React.FC<HeroProps> = ({ onViewWork, onContact, onNavigateSec
           <video
             ref={videoARef}
             src={isIntroDone ? '/forest-bg.mp4' : undefined}
-            poster="/forest-banner.jpg"
             preload={isIntroDone ? 'auto' : 'none'}
             autoPlay
             muted
@@ -192,7 +200,14 @@ export const Hero: React.FC<HeroProps> = ({ onViewWork, onContact, onNavigateSec
           4. MAIN HERO CENTER STAGE
              (Full-Height Bottom-Anchored Portrait + "i am SOVANNAREACH" Layout)
          ========================================================================= */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 flex-1 flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-4 sm:gap-8 pt-2">
+      <div
+        className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 flex-1 flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-4 sm:gap-8 pt-2 will-change-[transform,opacity]"
+        style={{
+          transform: isHeroRevealed ? 'scale3d(1, 1, 1)' : 'scale3d(1.08, 1.08, 1)',
+          opacity: isHeroRevealed ? 1 : 0.4,
+          transition: 'transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1)'
+        }}
+      >
         
         {/* LEFT: Tall Cutout Photo Anchored Flush to the Bottom of the Screen */}
         <motion.div

@@ -60,25 +60,29 @@ export const ShowcaseProjectsRow: React.FC<ShowcaseProjectsRowProps> = ({
   const filterTabs: {
     key: ProjectFilterKey;
     labelEn: string;
+    mobileLabelEn: string;
     labelKm: string;
     count: number;
   }[] = [
     {
       key: 'all',
       labelEn: 'ALL PROJECTS',
-      labelKm: 'គម្រោងទាំងអស់',
+      mobileLabelEn: 'ALL',
+      labelKm: 'ទាំងអស់',
       count: realProjects.length
     },
     {
       key: 'full-stack',
       labelEn: 'FULL-STACK',
-      labelKm: 'ប្រព័ន្ធ FULL-STACK',
+      mobileLabelEn: 'FULL-STACK',
+      labelKm: 'FULL-STACK',
       count: realProjects.filter((p) => FULL_STACK_IDS.has(p.id)).length
     },
     {
       key: 'static',
       labelEn: 'STATIC WEBSITE',
-      labelKm: 'គេហទំព័រ STATIC',
+      mobileLabelEn: 'STATIC',
+      labelKm: 'STATIC',
       count: realProjects.filter((p) => STATIC_WEBSITE_IDS.has(p.id)).length
     }
   ];
@@ -121,10 +125,10 @@ export const ShowcaseProjectsRow: React.FC<ShowcaseProjectsRowProps> = ({
         <span className="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-[1.5px] border-r-[1.5px] border-slate-500 pointer-events-none" />
 
         {/* =====================================================================
-            2.5. CHAMFERED PROJECT FILTER TABS (ALL / FULL-STACK / BIG / SMALL)
+            2.5. CHAMFERED PROJECT FILTER TABS (ALL / FULL-STACK / STATIC WEBSITE)
            ===================================================================== */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 mb-8 border-b border-slate-300/80">
-          <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-5 mb-6 sm:mb-8 border-b border-slate-300/80">
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2.5 w-full sm:w-auto">
             {filterTabs.map((tab) => {
               const isActive = activeFilter === tab.key;
               return (
@@ -132,19 +136,20 @@ export const ShowcaseProjectsRow: React.FC<ShowcaseProjectsRowProps> = ({
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveFilter(tab.key)}
-                  className={`px-4 py-2 font-mono text-[11px] sm:text-xs font-bold tracking-[0.12em] uppercase inline-flex items-center space-x-2 transition-all duration-200 cursor-pointer ${
+                  className={`px-2 sm:px-4 py-2 font-mono text-[10px] sm:text-xs font-bold tracking-[0.04em] sm:tracking-[0.12em] uppercase inline-flex items-center justify-center space-x-1.5 sm:space-x-2 transition-all duration-200 cursor-pointer whitespace-nowrap ${
                     isActive
                       ? 'bg-[#0b1528] text-[#facc15] shadow-[0_8px_20px_rgba(11,21,40,0.18)]'
                       : 'bg-white/85 hover:bg-[#136f82] text-[#0b1528] hover:text-white border border-slate-300'
                   }`}
                   style={{
                     clipPath:
-                      'polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)'
+                      'polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px)'
                   }}
                 >
-                  <span>{t(tab.labelEn, tab.labelKm)}</span>
+                  <span className="sm:hidden">{t(tab.mobileLabelEn, tab.labelKm)}</span>
+                  <span className="hidden sm:inline">{t(tab.labelEn, tab.labelKm)}</span>
                   <span
-                    className={`px-1.5 py-0.5 text-[10px] leading-none ${
+                    className={`px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] leading-none shrink-0 ${
                       isActive
                         ? 'bg-[#facc15] text-[#0b1528]'
                         : 'bg-slate-200/80 text-slate-700'
@@ -157,7 +162,7 @@ export const ShowcaseProjectsRow: React.FC<ShowcaseProjectsRowProps> = ({
             })}
           </div>
 
-          <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-slate-500 uppercase">
+          <span className="font-mono text-[10.5px] sm:text-[11px] font-semibold tracking-[0.12em] sm:tracking-[0.14em] text-slate-500 uppercase">
             {t(
               `SHOWING 0${displayProjects.length} / 0${realProjects.length} PROJECTS`,
               `បង្ហាញ 0${displayProjects.length} / 0${realProjects.length} គម្រោង`
