@@ -89,7 +89,7 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none flex items-center justify-center">
         <motion.video
           ref={videoRef}
-          src="/intro-loader-video.mp4?v=3"
+          src="https://v1.pinimg.com/videos/iht/expMp4/98/cb/33/98cb336aab991acd149633bedc22a3ca_720w.mp4"
           autoPlay
           muted
           loop

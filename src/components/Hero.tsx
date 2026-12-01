@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState, useRef, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   ShieldCheck,
   Target,
@@ -15,10 +15,10 @@ import {
   ArrowDown,
   X,
   ExternalLink,
-  MapPin
-} from 'lucide-react';
-import { ambientSound } from '../utils/audioSynth';
-import { useLanguage } from '../context/LanguageContext';
+  MapPin,
+} from "lucide-react";
+import { ambientSound } from "../utils/audioSynth";
+import { useLanguage } from "../context/LanguageContext";
 
 interface HeroProps {
   onViewWork: () => void;
@@ -35,7 +35,7 @@ export const Hero: React.FC<HeroProps> = ({
   onContact,
   onNavigateSection,
   isIntroDone = true,
-  isHeroRevealed = true
+  isHeroRevealed = true,
 }) => {
   const { lang, t } = useLanguage();
   const [isSoundOn, setIsSoundOn] = useState<boolean>(false);
@@ -43,19 +43,21 @@ export const Hero: React.FC<HeroProps> = ({
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   // Dual-video buffer state for seamless crossfade & transform looping
-  const [activeBuffer, setActiveBuffer] = useState<'A' | 'B'>('A');
+  const [activeBuffer, setActiveBuffer] = useState<"A" | "B">("A");
   const videoARef = useRef<HTMLVideoElement>(null);
   const videoBRef = useRef<HTMLVideoElement>(null);
   const isCrossfadingRef = useRef<boolean>(false);
 
   const CROSSFADE_DURATION = 1.4; // seconds before end to start smooth crossfade transform
 
-  const triggerCrossfade = useCallback((nextBuffer: 'A' | 'B') => {
+  const triggerCrossfade = useCallback((nextBuffer: "A" | "B") => {
     if (isCrossfadingRef.current) return;
     isCrossfadingRef.current = true;
 
-    const incomingVideo = nextBuffer === 'B' ? videoBRef.current : videoARef.current;
-    const outgoingVideo = nextBuffer === 'B' ? videoARef.current : videoBRef.current;
+    const incomingVideo =
+      nextBuffer === "B" ? videoBRef.current : videoARef.current;
+    const outgoingVideo =
+      nextBuffer === "B" ? videoARef.current : videoBRef.current;
 
     if (incomingVideo) {
       incomingVideo.currentTime = 0;
@@ -82,17 +84,17 @@ export const Hero: React.FC<HeroProps> = ({
 
   const handleTimeUpdateA = () => {
     const vid = videoARef.current;
-    if (!vid || activeBuffer !== 'A' || isCrossfadingRef.current) return;
+    if (!vid || activeBuffer !== "A" || isCrossfadingRef.current) return;
     if (vid.duration && vid.duration - vid.currentTime <= CROSSFADE_DURATION) {
-      triggerCrossfade('B');
+      triggerCrossfade("B");
     }
   };
 
   const handleTimeUpdateB = () => {
     const vid = videoBRef.current;
-    if (!vid || activeBuffer !== 'B' || isCrossfadingRef.current) return;
+    if (!vid || activeBuffer !== "B" || isCrossfadingRef.current) return;
     if (vid.duration && vid.duration - vid.currentTime <= CROSSFADE_DURATION) {
-      triggerCrossfade('A');
+      triggerCrossfade("A");
     }
   };
 
@@ -115,16 +117,16 @@ export const Hero: React.FC<HeroProps> = ({
     } else {
       const el = document.getElementById(sectionId);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        el.scrollIntoView({ behavior: "smooth" });
       }
     }
   };
 
   const coreValues = [
-    { label: t('Responsible', 'ទំនួលខុសត្រូវ'), icon: ShieldCheck },
-    { label: t('Focused', 'ផ្តោតអារម្មណ៍'), icon: Target },
-    { label: t('Teamwork', 'ការងារជាក្រុម'), icon: Users },
-    { label: t('Learning', 'ការសិក្សាថ្មីៗ'), icon: BookOpen }
+    { label: t("Responsible", "ទំនួលខុសត្រូវ"), icon: ShieldCheck },
+    { label: t("Focused", "ផ្តោតអារម្មណ៍"), icon: Target },
+    { label: t("Teamwork", "ការងារជាក្រុម"), icon: Users },
+    { label: t("Learning", "ការសិក្សាថ្មីៗ"), icon: BookOpen },
   ];
 
   return (
@@ -140,45 +142,49 @@ export const Hero: React.FC<HeroProps> = ({
         <motion.div
           animate={{
             x: mousePos.x * -0.35,
-            y: mousePos.y * -0.35
+            y: mousePos.y * -0.35,
           }}
-          transition={{ type: 'spring', damping: 30, stiffness: 65 }}
+          transition={{ type: "spring", damping: 30, stiffness: 65 }}
           className="relative w-full h-full"
         >
           {/* Video Buffer A */}
           <video
             ref={videoARef}
-            src={isIntroDone ? '/forest-bg.mp4' : undefined}
-            preload={isIntroDone ? 'auto' : 'none'}
+            src={
+              isIntroDone
+                ? "/From Klickpin.com- Fresh morning rhythm ideas with timeless style made to spark ideas in seconds that feel easy to keep-pin-id-614459942940152498.mp4"
+                : undefined
+            }
+            preload={isIntroDone ? "auto" : "none"}
             autoPlay
             muted
             playsInline
             onTimeUpdate={handleTimeUpdateA}
-            onEnded={() => triggerCrossfade('B')}
+            onEnded={() => triggerCrossfade("B")}
             className="absolute inset-0 w-full h-full object-cover object-center will-change-[opacity,transform,filter]"
             style={{
-              opacity: activeBuffer === 'A' ? 1 : 0,
-              transform: activeBuffer === 'A' ? 'scale(1.03)' : 'scale(1.09)',
-              filter: activeBuffer === 'A' ? 'blur(0px)' : 'blur(4px)',
-              transition: `opacity ${CROSSFADE_DURATION}s cubic-bezier(0.4, 0, 0.2, 1), transform ${CROSSFADE_DURATION + 0.4}s cubic-bezier(0.22, 1, 0.36, 1), filter ${CROSSFADE_DURATION}s ease-in-out`
+              opacity: activeBuffer === "A" ? 1 : 0,
+              transform: activeBuffer === "A" ? "scale(1.03)" : "scale(1.09)",
+              filter: activeBuffer === "A" ? "blur(0px)" : "blur(4px)",
+              transition: `opacity ${CROSSFADE_DURATION}s cubic-bezier(0.4, 0, 0.2, 1), transform ${CROSSFADE_DURATION + 0.4}s cubic-bezier(0.22, 1, 0.36, 1), filter ${CROSSFADE_DURATION}s ease-in-out`,
             }}
           />
 
           {/* Video Buffer B (Second Video — Crossfades in smoothly before Buffer A ends) */}
           <video
             ref={videoBRef}
-            src={isIntroDone ? '/forest-bg-2.mp4' : undefined}
+            src={isIntroDone ? "/forest-bg-2.mp4" : undefined}
             muted
             playsInline
-            preload={isIntroDone ? 'auto' : 'none'}
+            preload={isIntroDone ? "auto" : "none"}
             onTimeUpdate={handleTimeUpdateB}
-            onEnded={() => triggerCrossfade('A')}
+            onEnded={() => triggerCrossfade("A")}
             className="absolute inset-0 w-full h-full object-cover object-center will-change-[opacity,transform,filter]"
             style={{
-              opacity: activeBuffer === 'B' ? 1 : 0,
-              transform: activeBuffer === 'B' ? 'scale(1.03)' : 'scale(1.09)',
-              filter: activeBuffer === 'B' ? 'blur(0px)' : 'blur(4px)',
-              transition: `opacity ${CROSSFADE_DURATION}s cubic-bezier(0.4, 0, 0.2, 1), transform ${CROSSFADE_DURATION + 0.4}s cubic-bezier(0.22, 1, 0.36, 1), filter ${CROSSFADE_DURATION}s ease-in-out`
+              opacity: activeBuffer === "B" ? 1 : 0,
+              transform: activeBuffer === "B" ? "scale(1.03)" : "scale(1.09)",
+              filter: activeBuffer === "B" ? "blur(0px)" : "blur(4px)",
+              transition: `opacity ${CROSSFADE_DURATION}s cubic-bezier(0.4, 0, 0.2, 1), transform ${CROSSFADE_DURATION + 0.4}s cubic-bezier(0.22, 1, 0.36, 1), filter ${CROSSFADE_DURATION}s ease-in-out`,
             }}
           />
         </motion.div>
@@ -188,7 +194,7 @@ export const Hero: React.FC<HeroProps> = ({
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(circle at 55% 50%, rgba(10, 32, 18, 0.25) 0%, rgba(8, 24, 14, 0.45) 100%)'
+              "radial-gradient(circle at 55% 50%, rgba(10, 32, 18, 0.25) 0%, rgba(8, 24, 14, 0.45) 100%)",
           }}
         />
       </div>
@@ -203,12 +209,14 @@ export const Hero: React.FC<HeroProps> = ({
       <div
         className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 flex-1 flex flex-col lg:flex-row items-center lg:items-stretch justify-between gap-4 sm:gap-8 pt-2 will-change-[transform,opacity]"
         style={{
-          transform: isHeroRevealed ? 'scale3d(1, 1, 1)' : 'scale3d(1.08, 1.08, 1)',
+          transform: isHeroRevealed
+            ? "scale3d(1, 1, 1)"
+            : "scale3d(1.08, 1.08, 1)",
           opacity: isHeroRevealed ? 1 : 0.4,
-          transition: 'transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1)'
+          transition:
+            "transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
-        
         {/* LEFT: Tall Cutout Photo Anchored Flush to the Bottom of the Screen */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -230,120 +238,150 @@ export const Hero: React.FC<HeroProps> = ({
           transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="flex-1 flex flex-col items-center justify-center text-center w-full max-w-2xl my-auto pb-2 lg:pb-12 order-1 lg:order-2"
         >
-            {/* 1. "i am" in cursive script with 3 yellow spark rays */}
-            <div className="relative inline-flex items-center justify-center mb-1">
-              <span className="font-hand text-4xl sm:text-5xl md:text-6xl text-white tracking-wide drop-shadow-[0_3px_10px_rgba(0,0,0,0.35)] -rotate-3">
-                {t('i am', 'ខ្ញុំឈ្មោះ')}
+          {/* 1. "i am" in cursive script with 3 yellow spark rays */}
+          <div className="relative inline-flex items-center justify-center mb-1">
+            <span className="font-hand text-4xl sm:text-5xl md:text-6xl text-white tracking-wide drop-shadow-[0_3px_10px_rgba(0,0,0,0.35)] -rotate-3">
+              {t("i am", "ខ្ញុំឈ្មោះ")}
+            </span>
+            {/* 3 Yellow Spark Rays */}
+            <svg
+              width="38"
+              height="38"
+              viewBox="0 0 40 40"
+              fill="none"
+              className=" -mt-6 -ml-1 text-[#f7e600] drop-shadow-sm"
+            >
+              <line
+                x1="8"
+                y1="22"
+                x2="14"
+                y2="8"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              <line
+                x1="15"
+                y1="26"
+                x2="27"
+                y2="15"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              <line
+                x1="18"
+                y1="32"
+                x2="32"
+                y2="28"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+
+          {/* 2. "SOVANNAREACH" (White + Sky Blue Bold Italic) */}
+          <div className="relative inline-block">
+            <h1
+              className={`font-sans font-black ${
+                lang === "km"
+                  ? "not-italic text-3xl sm:text-5xl md:text-6xl leading-[1.55] py-1"
+                  : "italic text-4xl sm:text-6xl md:text-7xl leading-none"
+              } tracking-tight uppercase drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]`}
+            >
+              <span className="text-white">
+                {lang === "km" ? "ធួន " : "SOVANNA"}
               </span>
-              {/* 3 Yellow Spark Rays */}
-              <svg
-                width="38"
-                height="38"
-                viewBox="0 0 40 40"
-                fill="none"
-                className=" -mt-6 -ml-1 text-[#f7e600] drop-shadow-sm"
-              >
-                <line x1="8" y1="22" x2="14" y2="8" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-                <line x1="15" y1="26" x2="27" y2="15" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-                <line x1="18" y1="32" x2="32" y2="28" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-              </svg>
-            </div>
+              <span className="text-[#25b2ff]">
+                {lang === "km" ? "សុវណ្ណារាជ" : "REACH"}
+              </span>
+            </h1>
 
-            {/* 2. "SOVANNAREACH" (White + Sky Blue Bold Italic) */}
-            <div className="relative inline-block">
-              <h1
-                className={`font-sans font-black ${
-                  lang === 'km'
-                    ? 'not-italic text-3xl sm:text-5xl md:text-6xl leading-[1.55] py-1'
-                    : 'italic text-4xl sm:text-6xl md:text-7xl leading-none'
-                } tracking-tight uppercase drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]`}
-              >
-                <span className="text-white">{lang === 'km' ? 'ធួន ' : 'SOVANNA'}</span>
-                <span className="text-[#25b2ff]">{lang === 'km' ? 'សុវណ្ណារាជ' : 'REACH'}</span>
-              </h1>
+            {/* Curved Yellow Swoosh Underline */}
+            <svg
+              viewBox="0 0 500 26"
+              fill="none"
+              className="w-[92%] mx-auto mt-1 sm:mt-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
+            >
+              <path
+                d="M 8 18 Q 250 4 492 18"
+                stroke="#f7e600"
+                strokeWidth="7"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
 
-              {/* Curved Yellow Swoosh Underline */}
-              <svg
-                viewBox="0 0 500 26"
-                fill="none"
-                className="w-[92%] mx-auto mt-1 sm:mt-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
-              >
-                <path
-                  d="M 8 18 Q 250 4 492 18"
-                  stroke="#f7e600"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
+          {/* 3. "JUNIOR SOFTWARE DEVELOPER" Subtitle */}
+          <p className="mt-3 sm:mt-4 font-sans font-semibold text-xs sm:text-base md:text-lg tracking-[0.28em] text-white uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
+            {t(
+              "JUNIOR SOFTWARE DEVELOPER",
+              "អ្នកអភិវឌ្ឍន៍កម្មវិធី និងគេហទំព័រ",
+            )}
+          </p>
 
-            {/* 3. "JUNIOR SOFTWARE DEVELOPER" Subtitle */}
-            <p className="mt-3 sm:mt-4 font-sans font-semibold text-xs sm:text-base md:text-lg tracking-[0.28em] text-white uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
-              {t('JUNIOR SOFTWARE DEVELOPER', 'អ្នកអភិវឌ្ឍន៍កម្មវិធី និងគេហទំព័រ')}
-            </p>
-
-            {/* 4. Four Pillars: Responsible | Focused | Teamwork | Learning (Chamfered Border Wrapper) */}
+          {/* 4. Four Pillars: Responsible | Focused | Teamwork | Learning (Chamfered Border Wrapper) */}
+          <div
+            className="mt-7 sm:mt-9 w-full max-w-xl p-[1px] bg-white/35 shadow-[0_18px_40px_rgba(0,0,0,0.28)]"
+            style={{
+              clipPath:
+                "polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)",
+            }}
+          >
             <div
-              className="mt-7 sm:mt-9 w-full max-w-xl p-[1px] bg-white/35 shadow-[0_18px_40px_rgba(0,0,0,0.28)]"
+              className="w-full bg-black/30 backdrop-blur-md px-3 sm:px-6 py-4 sm:py-5"
               style={{
                 clipPath:
-                  'polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)'
+                  "polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px)",
               }}
             >
-              <div
-                className="w-full bg-black/30 backdrop-blur-md px-3 sm:px-6 py-4 sm:py-5"
-                style={{
-                  clipPath:
-                    'polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px)'
-                }}
-              >
-                <div className="grid grid-cols-4 divide-x divide-white/30">
-                  {coreValues.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div
-                        key={item.label}
-                        className="flex flex-col items-center justify-center px-1.5 sm:px-3 group"
-                      >
-                        <Icon
-                          strokeWidth={1.75}
-                          className="w-7 h-7 sm:w-9 sm:h-9 text-white mb-2 group-hover:text-[#f7e600] group-hover:scale-110 transition-all duration-300"
-                        />
-                        <span className="font-mono text-[10px] sm:text-xs font-medium text-white/95 tracking-[0.08em] uppercase">
-                          {item.label}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
+              <div className="grid grid-cols-4 divide-x divide-white/30">
+                {coreValues.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.label}
+                      className="flex flex-col items-center justify-center px-1.5 sm:px-3 group"
+                    >
+                      <Icon
+                        strokeWidth={1.75}
+                        className="w-7 h-7 sm:w-9 sm:h-9 text-white mb-2 group-hover:text-[#f7e600] group-hover:scale-110 transition-all duration-300"
+                      />
+                      <span className="font-mono text-[10px] sm:text-xs font-medium text-white/95 tracking-[0.08em] uppercase">
+                        {item.label}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
+          </div>
 
-            {/* 5. Chamfered Action Buttons (Matched to About Me Border & Style) */}
-            <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
-              {/* Chamfered Primary Button (Same Polygon Cut-Corner as "READ THE STORY") */}
-              <button
-                onClick={onViewWork}
-                className="group bg-[#25b2ff] hover:bg-[#136f82] text-white font-mono text-xs sm:text-[13px] font-semibold tracking-[0.12em] uppercase px-6 py-3.5 flex items-center space-x-2.5 shadow-[0_10px_25px_rgba(37,178,255,0.35)] transition-colors duration-300 cursor-pointer"
-                style={{
-                  clipPath:
-                    'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)'
-                }}
-              >
-                <span>{t('EXPLORE MY PROJECTS', 'មើលគម្រោងរបស់ខ្ញុំ')}</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+          {/* 5. Chamfered Action Buttons (Matched to About Me Border & Style) */}
+          <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+            {/* Chamfered Primary Button (Same Polygon Cut-Corner as "READ THE STORY") */}
+            <button
+              onClick={onViewWork}
+              className="group bg-[#25b2ff] hover:bg-[#136f82] text-white font-mono text-xs sm:text-[13px] font-semibold tracking-[0.12em] uppercase px-6 py-3.5 flex items-center space-x-2.5 shadow-[0_10px_25px_rgba(37,178,255,0.35)] transition-colors duration-300 cursor-pointer"
+              style={{
+                clipPath:
+                  "polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)",
+              }}
+            >
+              <span>{t("EXPLORE MY PROJECTS", "មើលគម្រោងរបស់ខ្ញុំ")}</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </button>
 
-              {/* Sharp Rectangular Outlined Secondary Button (Same Border Style as C3 DIPLOMA / TEAMWORK) */}
-              <button
-                onClick={onContact}
-                className="border border-white/55 hover:border-[#facc15] bg-black/25 hover:bg-black/45 backdrop-blur-md px-6 py-3.5 font-mono text-xs sm:text-[13px] font-medium tracking-[0.12em] text-white hover:text-[#facc15] uppercase transition-colors duration-300 cursor-pointer"
-              >
-                {t('CONTACT ME', 'ទាក់ទងមកខ្ញុំ')}
-              </button>
-            </div>
+            {/* Sharp Rectangular Outlined Secondary Button (Same Border Style as C3 DIPLOMA / TEAMWORK) */}
+            <button
+              onClick={onContact}
+              className="border border-white/55 hover:border-[#facc15] bg-black/25 hover:bg-black/45 backdrop-blur-md px-6 py-3.5 font-mono text-xs sm:text-[13px] font-medium tracking-[0.12em] text-white hover:text-[#facc15] uppercase transition-colors duration-300 cursor-pointer"
+            >
+              {t("CONTACT ME", "ទាក់ទងមកខ្ញុំ")}
+            </button>
+          </div>
         </motion.div>
-
       </div>
 
       {/* =========================================================================
@@ -373,13 +411,33 @@ export const Hero: React.FC<HeroProps> = ({
 
             <div className="max-w-4xl mx-auto w-full my-auto flex flex-col space-y-4 sm:space-y-6">
               {[
-                { id: 'hero', label: '01. HOME // FOREST HERO', icon: Sparkles },
-                { id: 'about', label: '02. ABOUT ME // STORY', icon: User },
-                { id: 'skills', label: '03. SKILLS // TOOLBOX', icon: Wrench },
-                { id: 'projects', label: '04. SELECTED WORKS // PROJECTS', icon: FolderKanban },
-                { id: 'journey', label: '05. TIMELINE // EXPERIENCE', icon: Clock },
-                { id: 'education', label: '06. EDUCATION // PSE WMAD', icon: BookOpen },
-                { id: 'contact', label: '07. GET IN TOUCH // HIRE', icon: Mail }
+                {
+                  id: "hero",
+                  label: "01. HOME // FOREST HERO",
+                  icon: Sparkles,
+                },
+                { id: "about", label: "02. ABOUT ME // STORY", icon: User },
+                { id: "skills", label: "03. SKILLS // TOOLBOX", icon: Wrench },
+                {
+                  id: "projects",
+                  label: "04. SELECTED WORKS // PROJECTS",
+                  icon: FolderKanban,
+                },
+                {
+                  id: "journey",
+                  label: "05. TIMELINE // EXPERIENCE",
+                  icon: Clock,
+                },
+                {
+                  id: "education",
+                  label: "06. EDUCATION // PSE WMAD",
+                  icon: BookOpen,
+                },
+                {
+                  id: "contact",
+                  label: "07. GET IN TOUCH // HIRE",
+                  icon: Mail,
+                },
               ].map((item, index) => {
                 const Icon = item.icon;
                 return (
@@ -405,7 +463,9 @@ export const Hero: React.FC<HeroProps> = ({
 
             <div className="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-white/50 pt-6 border-t border-white/15">
               <span>© {new Date().getFullYear()} THOUN SOVANNAREACH</span>
-              <span className="mt-2 sm:mt-0">PHNOM PENH, CAMBODIA • JUNIOR SOFTWARE DEVELOPER</span>
+              <span className="mt-2 sm:mt-0">
+                PHNOM PENH, CAMBODIA • JUNIOR SOFTWARE DEVELOPER
+              </span>
             </div>
           </motion.div>
         )}
