@@ -19,17 +19,71 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({
   const [isOpening, setIsOpening] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const welcomeAudioRef = useRef<HTMLAudioElement | null>(null);
   const completedRef = useRef(false);
 
-  const triggerExit = () => {
+  const stopWelcomeAudio = () => {
+    if (welcomeAudioRef.current) {
+      try {
+        welcomeAudioRef.current.pause();
+        welcomeAudioRef.current.currentTime = 0;
+      } catch {
+        // ignore
+      }
+      welcomeAudioRef.current = null;
+    }
+  };
+
+  const triggerExit = (fromSkip = false) => {
     if (completedRef.current) return;
     completedRef.current = true;
+    if (fromSkip) {
+      stopWelcomeAudio();
+    }
     setIsOpening(true);
     onStartOpening?.();
     setTimeout(() => {
       onComplete();
     }, 960);
   };
+
+  // Auto-play "Welcome to Thoun Sovannareach's portfolio." during the IntroLoader
+  useEffect(() => {
+    const audio = new Audio('/intro-welcome.mp3');
+    audio.volume = 1.0;
+    audio.autoplay = true;
+    welcomeAudioRef.current = audio;
+
+    let started = false;
+
+    const tryPlay = () => {
+      if (started || !welcomeAudioRef.current) return;
+      const p = welcomeAudioRef.current.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          started = true;
+        }).catch(() => {
+          // Browser blocked unmuted autoplay until first user gesture
+        });
+      }
+    };
+
+    tryPlay();
+
+    // Unlock audio immediately on the user's very first tap, click, or key press
+    const unlock = () => {
+      tryPlay();
+    };
+    window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('touchstart', unlock, { once: true });
+    window.addEventListener('keydown', unlock, { once: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('touchstart', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, []);
 
   // Fallback: if the network is very slow, start the countdown anyway after 3s
   useEffect(() => {
@@ -72,7 +126,7 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({
 
   return (
     <div
-      onClick={triggerExit}
+      onClick={() => triggerExit(false)}
       className={`intro-zoom-stage flex flex-col justify-between text-white p-5 sm:p-10 lg:p-14 select-none ${
         isOpening ? 'is-open pointer-events-none' : 'cursor-pointer'
       }`}
@@ -131,7 +185,7 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            triggerExit();
+            triggerExit(true);
           }}
           className="bg-[#0b1528]/65 hover:bg-[#136f82] text-white/90 hover:text-white border border-white/25 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase px-3.5 py-1.5 backdrop-blur-md transition-colors cursor-pointer"
           style={{

@@ -7,8 +7,9 @@
  */
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Award, ArrowUpRight, GraduationCap, Briefcase, Code2 } from 'lucide-react';
+import { Award, ArrowUpRight, GraduationCap, Briefcase, Code2, Volume2, Square } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { khmerStoryVoice, KHMER_STORY_SCRIPTS, ENGLISH_STORY_SCRIPTS } from '../utils/khmerStoryVoice';
 
 interface AboutShowcaseSlide {
   id: string;
@@ -219,15 +220,46 @@ const SMOOTH_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const About: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState<number>(0);
+  const [isSpeakingStory, setIsSpeakingStory] = useState<boolean>(false);
   const { lang, t } = useLanguage();
 
-  // Continuously auto-advance slider every 4.8 seconds (resets cleanly if user clicks a slide)
+  // Continuously auto-advance slider every 4.8 seconds (pauses while Khmer story audio is playing)
   useEffect(() => {
+    if (isSpeakingStory) return;
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % SHOWCASE_SLIDES.length);
     }, AUTO_SLIDE_INTERVAL_MS);
     return () => clearInterval(timer);
-  }, [activeSlide]);
+  }, [activeSlide, isSpeakingStory]);
+
+  // Stop speech cleanly if component unmounts
+  useEffect(() => {
+    return () => {
+      khmerStoryVoice.stop();
+    };
+  }, []);
+
+  const handleToggleKhmerVoice = () => {
+    if (isSpeakingStory) {
+      khmerStoryVoice.stop();
+      setIsSpeakingStory(false);
+    } else {
+      khmerStoryVoice.speakSlide(activeSlide, lang, {
+        onStart: () => setIsSpeakingStory(true),
+        onEnd: () => setIsSpeakingStory(false)
+      });
+    }
+  };
+
+  const handleSelectSlide = (idx: number) => {
+    setActiveSlide(idx);
+    if (isSpeakingStory) {
+      khmerStoryVoice.speakSlide(idx, lang, {
+        onStart: () => setIsSpeakingStory(true),
+        onEnd: () => setIsSpeakingStory(false)
+      });
+    }
+  };
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -389,7 +421,7 @@ export const About: React.FC = () => {
                     <button
                       key={slide.id}
                       type="button"
-                      onClick={() => setActiveSlide(idx)}
+                      onClick={() => handleSelectSlide(idx)}
                       className={`relative overflow-hidden transition-all duration-300 rounded-full cursor-pointer shadow-xs ${
                         activeSlide === idx
                           ? 'w-9 h-2 bg-white/40 backdrop-blur-xs'
@@ -505,12 +537,12 @@ export const About: React.FC = () => {
               </AnimatePresence>
             </div>
 
-            {/* Action Row: Chamfered Teal Button + High-Contrast Secondary Link */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            {/* Action Row: Chamfered Teal Button + Khmer Voice Story Button + Secondary Slide Link */}
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <button
                 type="button"
                 onClick={() => scrollTo('projects')}
-                className="group bg-[#136f82] hover:bg-[#0e5a6a] text-white font-mono text-xs font-semibold tracking-[0.12em] uppercase px-6 py-3.5 flex items-center space-x-2.5 shadow-sm transition-colors cursor-pointer"
+                className="group bg-[#136f82] hover:bg-[#0e5a6a] text-white font-mono text-xs font-semibold tracking-[0.12em] uppercase px-5 sm:px-6 py-3.5 flex items-center space-x-2.5 shadow-sm transition-colors cursor-pointer"
                 style={{
                   clipPath:
                     'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)'
@@ -520,10 +552,38 @@ export const About: React.FC = () => {
                 <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </button>
 
+              {/* Khmer Story Voice Narrator Button */}
               <button
                 type="button"
-                onClick={() => setActiveSlide((prev) => (prev + 1) % SHOWCASE_SLIDES.length)}
-                className="font-mono text-xs font-bold tracking-[0.12em] text-[#0b1528] hover:text-[#136f82] bg-white/85 hover:bg-white px-3.5 py-2 border border-slate-300 hover:border-[#136f82] uppercase transition-colors cursor-pointer shadow-2xs"
+                onClick={handleToggleKhmerVoice}
+                className={`group font-khmer-bayon text-xs sm:text-[13px] font-bold px-4 sm:px-5 py-3 flex items-center space-x-2 shadow-sm transition-colors cursor-pointer ${
+                  isSpeakingStory
+                    ? 'bg-[#0b1528] text-[#facc15]'
+                    : 'bg-[#facc15] hover:bg-[#eab308] text-[#0b1528]'
+                }`}
+                style={{
+                  clipPath:
+                    'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)'
+                }}
+                title="ស្តាប់រឿងរ៉ាវរបស់ខ្ញុំជាភាសាខ្មែរ (Listen to my story in Khmer)"
+              >
+                {isSpeakingStory ? (
+                  <>
+                    <Square className="w-3.5 h-3.5 fill-current shrink-0" />
+                    <span>{t('STOP VOICE', 'បញ្ឈប់សំឡេង')}</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="w-4 h-4 shrink-0" />
+                    <span>{t('LISTEN MY STORY (EN)', 'ស្តាប់រឿងរ៉ាវខ្ញុំ (ខ្មែរ)')}</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleSelectSlide((activeSlide + 1) % SHOWCASE_SLIDES.length)}
+                className="font-mono text-xs font-bold tracking-[0.12em] text-[#0b1528] hover:text-[#136f82] bg-white/85 hover:bg-white px-3.5 py-2.5 border border-slate-300 hover:border-[#136f82] uppercase transition-colors cursor-pointer shadow-2xs"
               >
                 {activeSlide === 0
                   ? t('PSE EDUCATION →', 'ការអប់រំនៅ PSE →')
@@ -534,6 +594,41 @@ export const About: React.FC = () => {
                   : t('DEVELOPER BIO →', 'ប្រវត្តិរូបសង្ខេប →')}
               </button>
             </div>
+
+            {/* Live Khmer Narration Caption HUD Strip (Appears while speaking) */}
+            <AnimatePresence>
+              {isSpeakingStory && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.25 }}
+                  className="mt-4 w-full max-w-[560px] p-[1px] bg-[#136f82]/50 shadow-md"
+                  style={{
+                    clipPath:
+                      'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)'
+                  }}
+                >
+                  <div
+                    className="bg-[#0b1528]/95 text-white px-4 py-3 flex items-start space-x-3"
+                    style={{
+                      clipPath:
+                        'polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px)'
+                    }}
+                  >
+                    <span className="flex items-end space-x-[2px] h-4 mt-1 shrink-0" aria-hidden="true">
+                      <span className="w-[2px] h-3.5 bg-[#facc15] rounded-full animate-pulse" />
+                      <span className="w-[2px] h-2 bg-[#25b2ff] rounded-full animate-pulse delay-75" />
+                      <span className="w-[2px] h-4 bg-[#facc15] rounded-full animate-pulse delay-150" />
+                      <span className="w-[2px] h-2.5 bg-[#25b2ff] rounded-full animate-pulse delay-200" />
+                    </span>
+                    <p className="font-khmer-bayon text-[13px] sm:text-[14px] text-white/95 leading-[1.8] m-0">
+                      {lang === 'km' ? KHMER_STORY_SCRIPTS[activeSlide] : ENGLISH_STORY_SCRIPTS[activeSlide]}
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
         </div>

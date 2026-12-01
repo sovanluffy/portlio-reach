@@ -10,6 +10,7 @@ import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { IntroLoader } from './components/IntroLoader';
+import { KhmerVoicePopup } from './components/KhmerVoicePopup';
 import { LanguageProvider } from './context/LanguageContext';
 import { Project } from './types';
 import { PROJECTS } from './data/projects';
@@ -158,6 +159,9 @@ export default function App() {
           project={selectedProject}
           onClose={handleCloseProject}
         />
+
+        {/* 9. AUTO-PLAY KHMER STORY VOICE + FLOATING OFF POPUP */}
+        <KhmerVoicePopup autoStart={!showIntro || introOpening} />
       </div>
     </LanguageProvider>
   );

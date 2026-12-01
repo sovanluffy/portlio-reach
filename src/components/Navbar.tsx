@@ -14,7 +14,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { ambientSound } from "../utils/audioSynth";
+import { khmerStoryVoice } from "../utils/khmerStoryVoice";
 import { useLanguage } from "../context/LanguageContext";
 
 interface NavbarProps {
@@ -74,9 +74,20 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
   }, []);
 
+  useEffect(() => {
+    return khmerStoryVoice.subscribe((speaking) => setIsSoundOn(speaking));
+  }, []);
+
   const toggleSound = () => {
-    const state = ambientSound.toggle();
-    setIsSoundOn(state);
+    if (isSoundOn) {
+      khmerStoryVoice.stop();
+      setIsSoundOn(false);
+    } else {
+      khmerStoryVoice.speakFullStory(lang, {
+        onStart: () => setIsSoundOn(true),
+        onEnd: () => setIsSoundOn(false),
+      });
+    }
   };
 
   const navItems = [

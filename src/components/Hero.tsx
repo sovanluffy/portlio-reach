@@ -16,8 +16,11 @@ import {
   X,
   ExternalLink,
   MapPin,
+  Volume2,
+  Square,
 } from "lucide-react";
 import { ambientSound } from "../utils/audioSynth";
+import { khmerStoryVoice } from "../utils/khmerStoryVoice";
 import { useLanguage } from "../context/LanguageContext";
 
 interface HeroProps {
@@ -39,7 +42,24 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const { lang, t } = useLanguage();
   const [isSoundOn, setIsSoundOn] = useState<boolean>(false);
+  const [isSpeakingStory, setIsSpeakingStory] = useState<boolean>(false);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    return khmerStoryVoice.subscribe((speaking) => setIsSpeakingStory(speaking));
+  }, []);
+
+  const handleToggleHeroStoryVoice = () => {
+    if (isSpeakingStory) {
+      khmerStoryVoice.stop();
+      setIsSpeakingStory(false);
+    } else {
+      khmerStoryVoice.speakFullStory(lang, {
+        onStart: () => setIsSpeakingStory(true),
+        onEnd: () => setIsSpeakingStory(false),
+      });
+    }
+  };
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   // Dual-video buffer state for seamless crossfade & transform looping
@@ -379,6 +399,34 @@ export const Hero: React.FC<HeroProps> = ({
               className="border border-white/55 hover:border-[#facc15] bg-black/25 hover:bg-black/45 backdrop-blur-md px-6 py-3.5 font-mono text-xs sm:text-[13px] font-medium tracking-[0.12em] text-white hover:text-[#facc15] uppercase transition-colors duration-300 cursor-pointer"
             >
               {t("CONTACT ME", "ទាក់ទងមកខ្ញុំ")}
+            </button>
+
+            {/* Chamfered Gold Khmer Voice Story Button */}
+            <button
+              type="button"
+              onClick={handleToggleHeroStoryVoice}
+              className={`font-khmer-bayon px-5 py-3 text-xs sm:text-[13.5px] font-bold flex items-center space-x-2 shadow-[0_10px_25px_rgba(250,204,21,0.3)] transition-colors duration-300 cursor-pointer ${
+                isSpeakingStory
+                  ? "bg-[#0b1528] text-[#facc15]"
+                  : "bg-[#facc15] hover:bg-[#fde047] text-[#0b1528]"
+              }`}
+              style={{
+                clipPath:
+                  "polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)",
+              }}
+              title="ស្តាប់រឿងរ៉ាវរបស់ខ្ញុំជាភាសាខ្មែរ (Listen to my story in Khmer)"
+            >
+              {isSpeakingStory ? (
+                <>
+                  <Square className="w-3.5 h-3.5 fill-current shrink-0" />
+                  <span>{t("STOP VOICE", "បញ្ឈប់សំឡេង")}</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 className="w-4 h-4 shrink-0" />
+                  <span>{t("LISTEN MY STORY (EN)", "ស្តាប់រឿងរ៉ាវខ្ញុំ (ខ្មែរ)")}</span>
+                </>
+              )}
             </button>
           </div>
         </motion.div>
